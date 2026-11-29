@@ -8,11 +8,11 @@ public class GameStateController_sc
     private static float playerPower = 0f;
     private static float enemyPower = 0f;
 	
-	[SerializeField] float maxHealth = 100f;
-	[SerializeField] float minHealth = 100f;
+	[SerializeField] static float maxHealth = 100f;
+	[SerializeField] static float minHealth = 100f;
 	
-	[SerializeField] float maxPower = 100f;
-	[SerializeField] float minPower = 100f;
+	[SerializeField] static float maxPower = 100f;
+	[SerializeField] static float minPower = 100f;
 	
 
 

@@ -8,5 +8,4 @@ EditorBuildSettings:
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 829141810709f884e90bd08ae0a86a4b, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: adc4c0d3e7fd44a49b9d4e0eefdece22, type: 3}
-  m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
