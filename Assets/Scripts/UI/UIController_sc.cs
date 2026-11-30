@@ -29,14 +29,17 @@ public class UIController_sc : MonoBehaviour
     private void Start()
     {
         pauseMenu.SetActive(false);
+        GameStateController_sc.setGamePaused(false);
         PlayerPanelPos = PlayerPanelAttackPhasePos;
     }
 
-    public void OnSubmit()
+    public void tempDecreaseHealth()
     {
-        SwitchPhase();
+        GameStateController_sc.decrementEnemyHealth(10);
+        GameStateController_sc.decrementPlayerHealth(10);
+        UpdateEnemyHealthBar();
+        UpdatePlayerHealthBar();
     }
-
 
     public void SwitchPhase()// phase deðiþikliðinde çaðýrýlacak
     {
@@ -117,6 +120,10 @@ public class UIController_sc : MonoBehaviour
     {
         SceneManager.LoadScene("MainMenu"); //ana menu açýlacak oyuncuya emin misin diye sorulacak
         Debug.Log("Ana menü");
+    }
+    public void askMainMenu()
+    {
+
     }
 
     #endregion
