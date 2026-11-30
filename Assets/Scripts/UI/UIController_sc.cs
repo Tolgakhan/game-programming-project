@@ -7,8 +7,8 @@ public class UIController_sc : MonoBehaviour
 
 
     [SerializeField] RectTransform PlayerPanel;
-    private Vector2 PlayerPanelAttackPhasePos = new Vector2(0, -204);
-    private Vector2 PlayerPanelDefencePhasePos = new Vector2(0,-356);
+    private Vector2 PlayerPanelAttackPhasePos = new Vector2(0, -339);
+    private Vector2 PlayerPanelDefencePhasePos = new Vector2(0,-599);
     private Vector2 PlayerPanelPos; 
 
 
@@ -65,7 +65,6 @@ public class UIController_sc : MonoBehaviour
     private void MovePanels()
     {
         PlayerPanel.anchoredPosition = Vector2.MoveTowards(PlayerPanel.anchoredPosition, PlayerPanelPos, speed * Time.deltaTime);
-
     }
 
 
