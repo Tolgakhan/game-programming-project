@@ -1,6 +1,8 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
+
 
 public class UIController_sc : MonoBehaviour
 {
@@ -25,6 +27,10 @@ public class UIController_sc : MonoBehaviour
 
     [SerializeField] GameObject gameUIElements;
     [SerializeField] GameObject pauseMenu;
+
+    [SerializeField] RectTransform Parry;
+    [SerializeField] RawImage ParryImage;
+    [SerializeField] Texture[] images;
 
     private void Start()
     {
@@ -93,7 +99,7 @@ public class UIController_sc : MonoBehaviour
         pauseMenu.SetActive(true);
         GameStateController_sc.setGamePaused(true);
     }
-    public void unPauseGame()
+    public void UnPauseGame()
     {
         gameUIElements.SetActive(true);
         pauseMenu.SetActive(false);
@@ -103,7 +109,7 @@ public class UIController_sc : MonoBehaviour
     {
         if (GameStateController_sc.getGamePaused())
         {
-            unPauseGame();
+            UnPauseGame();
         }
         else
         {
@@ -127,4 +133,37 @@ public class UIController_sc : MonoBehaviour
 
     #endregion
 
+    public void tempAttack(int time)
+    {
+        AttackInput.attackInput attack = new AttackInput.attackInput();
+        attack.speed = time;
+        ProcessDefence(attack);
+    }
+
+    public void ProcessDefence(AttackInput.attackInput attack)
+    { 
+        Parry.localScale = Vector3.one;
+        StartCoroutine(ProcessParry(attack));
+    }
+    IEnumerator ProcessParry(AttackInput.attackInput attack)
+    {
+        float elapsed = 0;
+        while (elapsed < attack.speed/3)
+        {
+            elapsed += Time.deltaTime;
+            float scale = (attack.speed-elapsed) / attack.speed;
+            Parry.localScale =  new Vector3(scale, scale, scale);
+            ParryImage.texture = images[0];
+            yield return null;
+        }
+        while(elapsed < attack.speed)
+        {
+            elapsed += Time.deltaTime;
+            float scale = (attack.speed - elapsed) / attack.speed;
+            Parry.localScale = new Vector3(scale, scale, scale);
+            ParryImage.texture = images[1];
+            yield return null;
+        }
+        Parry.localScale = Vector3.zero;
+    }
 }
