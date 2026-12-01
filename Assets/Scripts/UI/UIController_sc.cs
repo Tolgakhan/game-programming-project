@@ -33,6 +33,8 @@ public class UIController_sc : MonoBehaviour
     [SerializeField] Texture[] images;
     private Vector2 ParryPos =  new Vector2(0.00f, -4.00f);
 
+    [SerializeField] RectTransform PowerBar;
+
     private void Start()
     {
         pauseMenu.SetActive(false);
@@ -50,6 +52,16 @@ public class UIController_sc : MonoBehaviour
         GameStateController_sc.decrementPlayerHealth(10);
         UpdateEnemyHealthBar();
         UpdatePlayerHealthBar();
+    }
+    public void tempIncrementPower()
+    {
+        GameStateController_sc.incrementPlayerPower(10);
+        UpdatePowerBar();
+    }
+    public void tempDecreasePower()
+    {
+        GameStateController_sc.setPlayerPower(0);
+        UpdatePowerBar();
     }
 
     public void SwitchPhase()// phase deðiþikliðinde çaðýrýlacak
@@ -91,6 +103,13 @@ public class UIController_sc : MonoBehaviour
     }
     #endregion
 
+    #region power
+    public void UpdatePowerBar()
+    {
+        PowerBar.localScale = new Vector3(GameStateController_sc.getPlayerPower() / GameStateController_sc.GetMaxPower(), 1, 1);
+    }
+
+    #endregion
 
     #region pauseMenu
     public void OnPause()
