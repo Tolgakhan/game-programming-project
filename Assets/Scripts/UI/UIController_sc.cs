@@ -21,8 +21,8 @@ public class UIController_sc : MonoBehaviour
 
     [SerializeField] RectTransform EnemyHealth;
     [SerializeField] RectTransform PlayerHealth;
-
- 
+    private Vector2 PlayerHealthPos = new Vector2(423.16f, -0.78f);
+    private Vector2 EnemyHealthPos =  new Vector2(-420.29f, -0.39f);
 
 
     [SerializeField] GameObject gameUIElements;
@@ -31,12 +31,17 @@ public class UIController_sc : MonoBehaviour
     [SerializeField] RectTransform Parry;
     [SerializeField] RawImage ParryImage;
     [SerializeField] Texture[] images;
+    private Vector2 ParryPos =  new Vector2(0.00f, -4.00f);
 
     private void Start()
     {
         pauseMenu.SetActive(false);
         GameStateController_sc.setGamePaused(false);
         PlayerPanelPos = PlayerPanelAttackPhasePos;
+        PlayerPanel.anchoredPosition = PlayerPanelAttackPhasePos;
+        PlayerHealth.anchoredPosition = PlayerHealthPos;
+        EnemyHealth.anchoredPosition = EnemyHealthPos;
+        Parry.anchoredPosition = ParryPos;
     }
 
     public void tempDecreaseHealth()
