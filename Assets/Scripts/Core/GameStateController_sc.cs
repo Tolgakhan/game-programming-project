@@ -9,10 +9,10 @@ public class GameStateController_sc
     private static float enemyPower = 0f;
 	
 	[SerializeField] static float maxHealth = 100f;
-	[SerializeField] static float minHealth = 100f;
+	[SerializeField] static float minHealth = 0f;
 	
 	[SerializeField] static float maxPower = 100f;
-	[SerializeField] static float minPower = 100f;
+	[SerializeField] static float minPower = 0f;
 
 
     AttackInput.attackInput[] Attacks = new AttackInput.attackInput[]
