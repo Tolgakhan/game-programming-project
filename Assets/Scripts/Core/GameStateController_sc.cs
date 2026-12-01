@@ -122,4 +122,23 @@ public class GameStateController_sc
     }
     #endregion
 
+
+    
+public static float GetMaxHealth()
+{
+    return maxHealth;
+}
+public static float GetMinHealth()
+{
+    return minHealth;
+}
+public static float GetMaxPower()
+{
+    return maxPower;
+}
+public static float GetMinPower()
+{
+    return minPower;
+}
+}
 }
