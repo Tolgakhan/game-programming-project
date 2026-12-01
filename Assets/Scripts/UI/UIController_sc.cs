@@ -77,11 +77,11 @@ public class UIController_sc : MonoBehaviour
     #region health
     public void UpdatePlayerHealthBar()
     {
-        PlayerHealth.localScale = new Vector3(GameStateController_sc.getPlayerHealth() / 100, 1, 1); 
+        PlayerHealth.localScale = new Vector3(GameStateController_sc.getPlayerHealth() / GameStateController_sc.GetMaxHealth(), 1, 1); 
     }
     public void UpdateEnemyHealthBar() 
     {
-        EnemyHealth.localScale = new Vector3(GameStateController_sc.getEnemyHealth() / 100 , 1 , 1);  
+        EnemyHealth.localScale = new Vector3(GameStateController_sc.getEnemyHealth() / GameStateController_sc.GetMaxHealth() , 1 , 1);  
 
     }
     #endregion
@@ -133,7 +133,7 @@ public class UIController_sc : MonoBehaviour
 
     #endregion
 
-    public void tempAttack(int time)
+    public void tempAttack(float time)
     {
         AttackInput.attackInput attack = new AttackInput.attackInput();
         attack.speed = time;

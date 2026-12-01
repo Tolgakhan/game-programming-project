@@ -326,12 +326,12 @@ MonoBehaviour:
       - m_Target: {fileID: 1726508831}
         m_TargetAssemblyTypeName: UIController_sc, Assembly-CSharp
         m_MethodName: tempAttack
-        m_Mode: 3
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 2
-          m_FloatArgument: 0
+          m_IntArgument: 0
+          m_FloatArgument: 0.7
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
@@ -2008,7 +2008,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 9f3d9afbcb56fcc41b974dd8108bd9fa, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -2039,8 +2039,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 0.00016689, y: 0.000011663}
+  m_SizeDelta: {x: 276.98, y: 265.46}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1100456701
 GameObject:
@@ -2498,10 +2498,10 @@ RectTransform:
   - {fileID: 1000879172}
   m_Father: {fileID: 1482094816}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.00012207031, y: 128}
-  m_SizeDelta: {x: -1786.847, y: -949.3651}
+  m_AnchorMin: {x: 0.5, y: 0.56577736}
+  m_AnchorMax: {x: 0.5, y: 0.56577736}
+  m_AnchoredPosition: {x: 0, y: -4}
+  m_SizeDelta: {x: 277.29797, y: 265.278}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1280865527
 MonoBehaviour:
