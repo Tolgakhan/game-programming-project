@@ -141,4 +141,4 @@ public static float GetMinPower()
     return minPower;
 }
 }
-}
+
