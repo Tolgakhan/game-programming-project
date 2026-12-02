@@ -15,7 +15,7 @@ public class GameStateController_sc
 	[SerializeField] static float minPower = 0f;
 
 
-    AttackInput.attackInput[] Attacks = new AttackInput.attackInput[]
+    public static AttackInput.attackInput[] Attacks = new AttackInput.attackInput[]
     {
         new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 0, spendPower = false},
         new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 1, spendPower = false},
