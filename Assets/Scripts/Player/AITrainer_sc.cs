@@ -2,21 +2,24 @@ using UnityEngine;
 
 public class AITrainer_sc : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private Player_Controller playerController;   
+
     // Update is called once per frame
     void Update()
     {
         if (GameStateController_sc.getGamePhase() == 0) 
         {
-            //Saldırı yap
+            int randAttackId;
+            if (GameStateController_sc.getPlayerPower() == GameStateController_sc.GetMaxPower())
+            {
+                randAttackId = Random.Range(4, 5);
+            }
+            else
+            {
+                randAttackId = Random.Range(0, 3);
+            }
+            playerController.ProcessAttack(randAttackId);
 
-            GameStateController_sc.nextGamePhase();
-
-            Debug.Log("Next phase");
 
 
         }
