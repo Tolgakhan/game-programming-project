@@ -4,7 +4,7 @@ public class Player_Controller : MonoBehaviour
 {
     float blockDamageReduction = 0.2f;//Oyunu dengelemek için sonradan değiştirilebilir.
      
-    private void ProcessAttack(int id)
+    public void ProcessAttack(int id)
     {
         AttackInput.attackInput currentAttack = GameStateController_sc.Attacks[id];
 
@@ -39,7 +39,7 @@ public class Player_Controller : MonoBehaviour
         /*Enemy's*/ProcessDefence(currentAttack);
     }
 
-    private void ProcessDefence(AttackInput.attackInput currentAttack)
+    public void ProcessDefence(AttackInput.attackInput currentAttack)
     {
         bool didParry = false;
         bool didBlock = false;
