@@ -21,8 +21,10 @@ public class UIController_sc : MonoBehaviour
 
     [SerializeField] RectTransform EnemyHealth;
     [SerializeField] RectTransform PlayerHealth;
+    [SerializeField] RectTransform HealthPanel;
     private Vector2 PlayerHealthPos = new Vector2(423.16f, -0.78f);
     private Vector2 EnemyHealthPos =  new Vector2(-420.29f, -0.39f);
+    private Vector2 HealthPanelPos = new Vector2(0f, 493.70f);
 
 
     [SerializeField] GameObject gameUIElements;
@@ -37,12 +39,14 @@ public class UIController_sc : MonoBehaviour
 
     private void Start()
     {
+        gameUIElements.SetActive(true);
         pauseMenu.SetActive(false);
         GameStateController_sc.setGamePaused(false);
         PlayerPanelPos = PlayerPanelAttackPhasePos;
         PlayerPanel.anchoredPosition = PlayerPanelAttackPhasePos;
         PlayerHealth.anchoredPosition = PlayerHealthPos;
         EnemyHealth.anchoredPosition = EnemyHealthPos;
+        HealthPanel.anchoredPosition = HealthPanelPos;
         Parry.anchoredPosition = ParryPos;
     }
 
