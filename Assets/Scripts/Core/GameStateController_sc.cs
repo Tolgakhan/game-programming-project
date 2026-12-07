@@ -21,8 +21,8 @@ public class GameStateController_sc
         new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 1, spendPower = false},
         new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 2, spendPower = false},
         new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 3, spendPower = false},
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 4, spendPower = true},
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 5, spendPower = true}
+        new AttackInput.attackInput{speed = 0, attackDamage = 0, attackId = 4, spendPower = true},
+        new AttackInput.attackInput{speed = 2, attackDamage = 30, attackId = 5, spendPower = true}
     };
 
     

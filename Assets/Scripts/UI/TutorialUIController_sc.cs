@@ -41,14 +41,20 @@ public class TutorialUIController_sc : MonoBehaviour
     [SerializeField] Button[] powerButtons;
     [SerializeField] TextMeshProUGUI AttackAnimText;
     [SerializeField] Button[] normalButtons;
+    [SerializeField] TextMeshProUGUI TutorialText;
 
     private int TutorialIndex = 0;
 
     private void Start()
     {
+        TutorialText.text = "Oyuna hoþgeldin\r\nÝlk saldýrý turu senin \r\nAttackA-D'den birini seç";
         foreach (Button button in powerButtons)
         {
             button.interactable = false;
+        }
+        foreach (Button button in normalButtons)
+        {
+            button.interactable = true;
         }
         pauseMenu.SetActive(false);
         GameStateController_sc.setGamePaused(false);
@@ -100,7 +106,7 @@ public class TutorialUIController_sc : MonoBehaviour
         if (GameStateController_sc.getGamePhase() == GamePhase.gamePhase.playerAttack)
         {
             PlayerPanelPos = PlayerPanelAttackPhasePos;
-            CheckButtons();
+            //CheckButtons();
             foreach (Button button in normalButtons)
             {
                 button.interactable = true;
@@ -124,7 +130,6 @@ public class TutorialUIController_sc : MonoBehaviour
     private void Update()
     {
         MovePanels();
-
     }
 
     private void MovePanels()
@@ -203,7 +208,8 @@ public class TutorialUIController_sc : MonoBehaviour
     public void TutorialAttack(int index)
     {
         attack = GameStateController_sc.Attacks[index];
-        AttackAnimText.text = "Attack "+ (index==0? 'A':index==1? 'B':index==2? 'C' :'D');
+        AttackAnimText.text = ""+ (index==0? "Attack A" : index==1? "Attack B" : index==2? "Attack C" : index==3? "Attack D" : index==4? "Combo":"Heavy");
+        
         GameStateController_sc.nextGamePhase();
         SwitchPhase();
         StartCoroutine(TutorialAttackWait(attack));
@@ -211,14 +217,57 @@ public class TutorialUIController_sc : MonoBehaviour
     }
     int TutorialEnemyAttackIndex;
     
-    IEnumerator TutorialAttackWait(AttackInput.attackInput attack)
+    IEnumerator ComboAttack(AttackInput.attackInput attack)
     {
+
         yield return new WaitForSeconds(attack.speed);
         TutorialDecreaseEnemyHealth((int)attack.attackDamage);
         TutorialIncrementPower(10);
+    }
+    IEnumerator TutorialAttackWait(AttackInput.attackInput attack)
+    {
+        if (attack.attackId != 4)
+        {
+            yield return new WaitForSeconds(attack.speed);
+            TutorialDecreaseEnemyHealth((int)attack.attackDamage);
+            TutorialIncrementPower(10);
+        }
+        else if(attack.attackId == 4)
+        {
+            for(int i = 0; i < 3; i++)
+            {
+                StartCoroutine(ComboAttack(attack));
+                yield return new WaitForSeconds(attack.speed);
+            }
+        }
         AttackAnimText.text = " ";
         GameStateController_sc.nextGamePhase();
         TutorialIndex++;
+        switch(TutorialIndex){
+            case 1:
+                TutorialText.text = "Þimdi savunma zamaný";
+                break;
+            case 4:
+                GameStateController_sc.setPlayerPower(GameStateController_sc.GetMaxPower());
+                TutorialText.text = "Combo ve heavy power ile kullanýlabilir \n þimdi combo'yu seç";
+                powerButtons[0].interactable = true;
+                foreach(Button button in normalButtons)
+                {
+                    button.interactable = false;
+                }
+                break;
+            case 5:
+                GameStateController_sc.setPlayerPower(GameStateController_sc.GetMaxPower());
+                TutorialText.text = "Þimdi de Heavy dene";
+                powerButtons[1].interactable = true;
+                foreach (Button button in normalButtons)
+                {
+                    button.interactable = false;
+                }
+                break;
+
+        }
+
         TutorialEnemyAttackIndex = Random.Range(0, 4);
         TutorialDefence(TutorialEnemyAttackIndex);
     }
@@ -331,6 +380,9 @@ public class TutorialUIController_sc : MonoBehaviour
                     break;
 
             }
+            GameStateController_sc.nextGamePhase();
+            SwitchPhase();
+            TutorialText.text = TutorialIndex == 1 ? "Þimdi biraz saldýrýlarý öðren" : " " ;
         }
     }
 }
