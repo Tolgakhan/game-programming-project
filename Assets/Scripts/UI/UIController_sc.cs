@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -36,9 +37,26 @@ public class UIController_sc : MonoBehaviour
     private Vector2 ParryPos =  new Vector2(0.00f, -4.00f);
 
     [SerializeField] RectTransform PowerBar;
+    [SerializeField] Button[] powerButtons;
+    [SerializeField] Button[] normalButtons;
+
+
+    [SerializeField] GameObject ExitPanel;
+    [SerializeField] GameObject MenuPanel;
+    private Vector2 ExitPanelPos = new Vector2(0,0);
+    private Vector2 MenuPanelPos = new Vector2(0,0);
+
 
     private void Start()
     {
+        foreach (Button button in powerButtons)
+        {
+            button.interactable = false;
+        }
+        foreach (Button button in normalButtons)
+        {
+            button.interactable = true;
+        }
         gameUIElements.SetActive(true);
         pauseMenu.SetActive(false);
         GameStateController_sc.setGamePaused(false);
@@ -48,39 +66,48 @@ public class UIController_sc : MonoBehaviour
         EnemyHealth.anchoredPosition = EnemyHealthPos;
         HealthPanel.anchoredPosition = HealthPanelPos;
         Parry.anchoredPosition = ParryPos;
+        PlayerHealth.localScale = Vector3.one;
+        EnemyHealth.localScale = Vector3.one;
+        PowerBar.localScale = Vector3.zero;
+        ExitPanel.SetActive(false);
+        MenuPanel.SetActive(false);
+        ExitPanel.GetComponent<RectTransform>().anchoredPosition = ExitPanelPos;
+        MenuPanel.GetComponent<RectTransform>().anchoredPosition = MenuPanelPos;
     }
 
-    public void tempDecreaseHealth()
-    {
-        GameStateController_sc.decrementEnemyHealth(10);
-        GameStateController_sc.decrementPlayerHealth(10);
-        UpdateEnemyHealthBar();
-        UpdatePlayerHealthBar();
-    }
-    public void tempIncrementPower()
-    {
-        GameStateController_sc.incrementPlayerPower(10);
-        UpdatePowerBar();
-    }
-    public void tempDecreasePower()
-    {
-        GameStateController_sc.setPlayerPower(0);
-        UpdatePowerBar();
-    }
+ 
+ 
+
 
     public void SwitchPhase()// phase deðiþikliðinde çaðýrýlacak
     {
-        if (GameStateController_sc.getGamePhase() == GamePhase.gamePhase.playerDefence )
+        if (GameStateController_sc.getGamePhase() == GamePhase.gamePhase.playerAttack)
         {
             PlayerPanelPos = PlayerPanelAttackPhasePos;
-            GameStateController_sc.setGamePhase(GamePhase.gamePhase.playerAttack);// temp
+
+            foreach (Button button in normalButtons)
+            {
+                button.interactable = true;
+            }
+            if(GameStateController_sc.getPlayerPower() == GameStateController_sc.GetMaxPower())
+              foreach(Button button in powerButtons)
+              {
+               button.interactable = true;
+              }
         }
         else
         {
             PlayerPanelPos = PlayerPanelDefencePhasePos;
-            GameStateController_sc.setGamePhase(GamePhase.gamePhase.playerDefence);// temp
+            foreach (Button button in normalButtons)
+            {
+                button.interactable = false;
+            }
+            foreach (Button button in powerButtons)
+            {
+                button.interactable = false;
+            }
         }
-        
+
 
     }
     private void Update()
@@ -146,26 +173,44 @@ public class UIController_sc : MonoBehaviour
     }
     public void exitGame() // oyuncuya emin misin diye sorma olacak
     {
-        Application.Quit();
-        Debug.Log("Quit");
+        ExitPanel.SetActive(true);
+    }
+    public void exitGameConfirm(bool confirm)
+    {
+        if (confirm)
+        {
+            Application.Quit();
+        }
+        else
+        {
+            ExitPanel.SetActive(false);
+        }
     }
     public void loadMainMenu()
     {
-        SceneManager.LoadScene("MainMenu"); //ana menu açýlacak oyuncuya emin misin diye sorulacak
-        Debug.Log("Ana menü");
+         
     }
-    public void askMainMenu()
+    public void mainMenuConfirm(bool confirm)
     {
+        if (confirm)
+        {
+            SceneManager.LoadScene("MainMenu");
+        }
+        else
+        {
+            MenuPanel.SetActive(false);
+        }
 
     }
 
     #endregion
 
-    public void tempAttack(float time)
+    public void ProcessAttack(int index)
     {
-        AttackInput.attackInput attack = new AttackInput.attackInput();
-        attack.speed = time;
-        ProcessDefence(attack);
+        
+        GameStateController_sc.nextGamePhase();
+        //PlayerController.ProcessAttack(index);
+        GameStateController_sc.nextGamePhase();
     }
 
     public void ProcessDefence(AttackInput.attackInput attack)
