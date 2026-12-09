@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -109,6 +110,7 @@ public class TutorialUIController_sc : MonoBehaviour
             //CheckButtons();
             foreach (Button button in normalButtons)
             {
+                if (TutorialIndex > 3) return;
                 button.interactable = true;
             }
         }
@@ -204,15 +206,15 @@ public class TutorialUIController_sc : MonoBehaviour
 
     #endregion
 
-    AttackInput.attackInput attack;
+    AttackInput.attackInput Mainattack;
     public void TutorialAttack(int index)
     {
-        attack = GameStateController_sc.Attacks[index];
+        Mainattack = GameStateController_sc.Attacks[index];
         AttackAnimText.text = ""+ (index==0? "Attack A" : index==1? "Attack B" : index==2? "Attack C" : index==3? "Attack D" : index==4? "Combo":"Heavy");
         
         GameStateController_sc.nextGamePhase();
         SwitchPhase();
-        StartCoroutine(TutorialAttackWait(attack));
+        StartCoroutine(TutorialAttackWait(Mainattack));
 
     }
     int TutorialEnemyAttackIndex;
@@ -224,6 +226,7 @@ public class TutorialUIController_sc : MonoBehaviour
         TutorialDecreaseEnemyHealth((int)attack.attackDamage);
         TutorialIncrementPower(10);
     }
+    bool Combo = false;
     IEnumerator TutorialAttackWait(AttackInput.attackInput attack)
     {
         if (attack.attackId != 4)
@@ -234,11 +237,29 @@ public class TutorialUIController_sc : MonoBehaviour
         }
         else if(attack.attackId == 4)
         {
+            Combo = true;
+            GameStateController_sc.setPlayerPower(0);
             for(int i = 0; i < 3; i++)
             {
-                StartCoroutine(ComboAttack(attack));
-                yield return new WaitForSeconds(attack.speed);
+                
+                AttackInput.attackInput comboAttack = GameStateController_sc.Attacks[Random.Range(0, 4)];
+                StartCoroutine(ComboAttack(comboAttack));
+                yield return new WaitForSeconds(comboAttack.speed);
+
             }
+            GameStateController_sc.nextGamePhase();
+            SwitchPhase();
+            yield return new WaitForSeconds(1);
+            for(int i = 0; i < 3; i++)
+            {
+                TutorialEnemyAttackIndex = Random.Range(0, 4);
+                Mainattack = GameStateController_sc.Attacks[TutorialEnemyAttackIndex];
+                TutorialDefence(TutorialEnemyAttackIndex);
+                yield return new WaitForSeconds(attack.speed + 1);
+
+            }
+           
+
         }
         AttackAnimText.text = " ";
         GameStateController_sc.nextGamePhase();
@@ -249,6 +270,7 @@ public class TutorialUIController_sc : MonoBehaviour
                 break;
             case 4:
                 GameStateController_sc.setPlayerPower(GameStateController_sc.GetMaxPower());
+                UpdatePowerBar();
                 TutorialText.text = "Combo ve heavy power ile kullanýlabilir \n þimdi combo'yu seç";
                 powerButtons[0].interactable = true;
                 foreach(Button button in normalButtons)
@@ -258,18 +280,29 @@ public class TutorialUIController_sc : MonoBehaviour
                 break;
             case 5:
                 GameStateController_sc.setPlayerPower(GameStateController_sc.GetMaxPower());
+                UpdatePowerBar();
+                GameStateController_sc.setGamePhase(GamePhase.gamePhase.playerAttack);
+                SwitchPhase();
                 TutorialText.text = "Þimdi de Heavy dene";
                 powerButtons[1].interactable = true;
                 foreach (Button button in normalButtons)
                 {
                     button.interactable = false;
-                }
+                }  
+                break;
+            case 6:
+                TutorialEnemyAttackIndex = 5;
+                TutorialDefence(TutorialEnemyAttackIndex);
+                Mainattack = GameStateController_sc.Attacks[TutorialEnemyAttackIndex];
                 break;
 
         }
-
-        TutorialEnemyAttackIndex = Random.Range(0, 4);
-        TutorialDefence(TutorialEnemyAttackIndex);
+        if (TutorialIndex < 5)
+        {
+            TutorialEnemyAttackIndex = Random.Range(0, 4);
+            TutorialDefence(TutorialEnemyAttackIndex);
+        }
+        
     }
 
 
@@ -277,110 +310,152 @@ public class TutorialUIController_sc : MonoBehaviour
     {
         AttackInput.attackInput attack = GameStateController_sc.Attacks[index];
         Parry.localScale = Vector3.one;
-        AttackAnimText.text = "Attack " + (index == 0 ? "A Press W " : index == 1 ? "B Press A" : index == 2 ? "C Press S" : "D Press D");
+        AttackAnimText.text = "Attack " + (index == 0 ? "A Press W " : index == 1 ? "B Press A" : index == 2 ? "C Press S" : index==3? "D Press D": "H Press K");
         StartCoroutine(ProcessParry(attack));
     }
     float elapsed = 0;
     bool Defended = false;
+    bool failed = false;
     IEnumerator ProcessParry(AttackInput.attackInput attack)
     {
         elapsed = 0;
         Defended = false;
-        while (elapsed < attack.speed/3)
-        {
-            if (Defended) break;
+        failed = false;
+        if(attack.attackId !=5)
+        { 
+            while (elapsed < attack.speed/3 || failed)
+            {
+            if (Defended || failed) break;
             elapsed += Time.deltaTime;
             float scale = (attack.speed-elapsed) / attack.speed;
             Parry.localScale =  new Vector3(scale, scale, scale);
             ParryImage.texture = images[0]; 
             yield return null;
+            }
+            while (elapsed < attack.speed || failed)
+            {
+                if (Defended || failed) break;
+                elapsed += Time.deltaTime;
+                float scale = (attack.speed - elapsed) / attack.speed;
+                Parry.localScale = new Vector3(scale, scale, scale);
+                ParryImage.texture = images[1];
+                yield return null;
+            }
         }
-        while(elapsed < attack.speed)
+        else
         {
-            if (Defended) break;
-            elapsed += Time.deltaTime;
-            float scale = (attack.speed - elapsed) / attack.speed;
-            Parry.localScale = new Vector3(scale, scale, scale);
-            ParryImage.texture = images[1];
-            yield return null;
+            while (elapsed < attack.speed || failed)
+            {
+                if (Defended || failed) break;
+                elapsed += Time.deltaTime;
+                float scale = (attack.speed - elapsed) / attack.speed;
+                Parry.localScale = new Vector3(scale, scale, scale);
+                ParryImage.texture = images[2];
+                yield return null;
+            }
         }
-        if(!Defended) TutorialDecreasePlayerHealth((int)attack.attackDamage);
+        if (!Defended || failed) TutorialDecreasePlayerHealth((int)attack.attackDamage);
         Parry.localScale = Vector3.zero;
+        
     }
     public void OnDefence(InputValue value)
     {
-        Vector2 Defence = value.Get<Vector2>();
-        if(GameStateController_sc.getGamePhase() == GamePhase.gamePhase.playerDefence)
+        Vector3 Defence = value.Get<Vector3>();
+        if (GameStateController_sc.getGamePhase() == GamePhase.gamePhase.playerDefence)
         {
+            
+            if (Defence == Vector3.zero) return;
+            
             switch (TutorialEnemyAttackIndex)
             {
+                
                 case 0:
                     if(Defence.y == 1)
                     {
-                        if (elapsed < attack.speed / 3)
+                        if (elapsed < Mainattack.speed / 3)
                         {
                             AttackAnimText.text = "Parried";
-                            Defended = true;
+                            
                         }
-                        else if(elapsed < attack.speed)
+                        else if(elapsed < Mainattack.speed)
                         {
                             AttackAnimText.text = "Blocked";
-                            TutorialDecreasePlayerHealth((int)attack.attackDamage/2);
-                            Defended = true;
+                            TutorialDecreasePlayerHealth((int)Mainattack.attackDamage/2);
+                            
                         }
+                        Defended = true;
                     }
                     break;
                 case 1:
                     if (Defence.x == -1)
                     {
-                        if (elapsed < attack.speed / 3)
+                        if (elapsed < Mainattack.speed / 3)
                         {
                             AttackAnimText.text = "Parried";
-                            Defended = true;
+                            
                         }
-                        else if (elapsed < attack.speed)
+                        else if (elapsed < Mainattack.speed)
                         {
                             AttackAnimText.text = "Blocked";
-                            TutorialDecreasePlayerHealth((int)attack.attackDamage / 2);
-                            Defended = true;
+                            TutorialDecreasePlayerHealth((int)Mainattack.attackDamage / 2);
+                            
                         }
+                        Defended = true;
                     }
                     break;
                 case 2:
                     if (Defence.y == -1)
                     {
-                        if (elapsed < attack.speed / 3)
+                        if (elapsed < Mainattack.speed / 3)
                         {
                             AttackAnimText.text = "Parried";
-                                Defended = true;
+                                
                         }
-                        else if (elapsed < attack.speed)
+                        else if (elapsed < Mainattack.speed)
                         {
                             AttackAnimText.text = "Blocked";
-                            TutorialDecreasePlayerHealth((int)attack.attackDamage / 2);
-                            Defended = true;
+                            TutorialDecreasePlayerHealth((int)Mainattack.attackDamage / 2);
+                            
                         }
+                        Defended = true;
                     }
                     break;
                 case 3:
                     if (Defence.x == 1)
                     {
-                        if (elapsed < attack.speed / 3)
+                        if (elapsed < Mainattack.speed / 3)
                         {
                             AttackAnimText.text = "Parried";
-                            Defended = true;
+                            
                         }
-                        else if (elapsed < attack.speed)
+                        else if (elapsed < Mainattack.speed)
                         {
                             AttackAnimText.text = "Blocked";
-                            TutorialDecreasePlayerHealth((int)attack.attackDamage / 2);
-                            Defended = true;
+                            TutorialDecreasePlayerHealth((int)Mainattack.attackDamage / 2);
+                            
                         }
+                        Defended = true;
                     }
                     break;
+                case 5:
+                    if (Defence.z == 1) 
+                    {
+                        
+                       if (elapsed < Mainattack.speed)
+                        {
+                            AttackAnimText.text = "Dodged";
 
+                        }
+                        Defended = true;
+                    }
+                    break;
             }
-            GameStateController_sc.nextGamePhase();
+            if (!Defended)
+            {
+                AttackAnimText.text = "Failed";
+                failed = true;
+            }
+            if(!Combo)GameStateController_sc.nextGamePhase();
             SwitchPhase();
             TutorialText.text = TutorialIndex == 1 ? "Þimdi biraz saldýrýlarý öðren" : " " ;
         }
