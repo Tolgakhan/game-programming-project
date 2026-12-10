@@ -12,18 +12,21 @@ public class Player_Controller : MonoBehaviour
         if (currentAttack.spendPower)
         {   
             if(GameStateController_sc.getPlayerPower()>=50)
+
             {
                 if (currentAttack.attackId == 4)//idler değiştirilebilir.
                 {
                     //Combo attack için gerekli işlemler burada yapılır.
                     //3 rastgele basit attack seç  ve bunlar için ProcessAttack fonksiyonunu çağır.
                     ProcessCombo();
+
                 }
                 else if (currentAttack.attackId == 5)
                 {
                     //Heavy attack için gerekli işlemler burada yapılır.
                 }
                 GameStateController_sc.incrementPlayerPower(-50);
+
             }
 
         }
@@ -45,6 +48,7 @@ public class Player_Controller : MonoBehaviour
             /*Enemy's*/ProcessDefence(currentComboAttack);
             //enemy.SetIncomingPlayerAttack(true);
         }
+
     }
 
     public void ProcessDefence(AttackInput.attackInput currentAttack)
