@@ -1,18 +1,35 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.Burst.CompilerServices;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player_Controller : MonoBehaviour
 {
     float blockDamageReduction = 0.2f;//Oyunu dengelemek için sonradan değiştirilebilir.
-    //[SerializeField] private EnemyController_sc enemy;
+                                      //[SerializeField] private EnemyController_sc enemy;
 
     public void ProcessAttack(int id)
     {
         AttackInput.attackInput currentAttack = GameStateController_sc.Attacks[id];
 
+        GameStateController_sc.nextGamePhase();
+        StartCoroutine(ProcessAttackWait(currentAttack));
+
+    }
+    IEnumerator ProcessAttackWait(AttackInput.attackInput currentAttack)
+    {
+
         if (currentAttack.spendPower)
+<<<<<<< Updated upstream
         {   
             if(GameStateController_sc.getPlayerPower()>=50)
 
+=======
+        {
+            if (GameStateController_sc.getPlayerPower() >= 50)
+>>>>>>> Stashed changes
             {
                 if (currentAttack.attackId == 4)//idler değiştirilebilir.
                 {
@@ -32,46 +49,161 @@ public class Player_Controller : MonoBehaviour
         }
         else
         {
-            //Normal attacklar için gerekli işlemler burada yapılır.
+            yield return new WaitForSeconds(currentAttack.speed);
         }
-        /*Enemy's*/ProcessDefence(currentAttack);
+        /*Enemy's*/
+        ProcessDefence(currentAttack.attackId);
         //enemy.SetIncomingPlayerAttack(true);
 
     }
-    public void ProcessCombo()
+    IEnumerator ProcessCombo()
     {
         AttackInput.attackInput currentComboAttack;
         for (int i = 0; i < 3; i++)
         {
-            int randAttackId = Random.Range(0, 3);
+            int randAttackId = UnityEngine.Random.Range(0, 4);
             currentComboAttack = GameStateController_sc.Attacks[randAttackId];
-            /*Enemy's*/ProcessDefence(currentComboAttack);
+            /*Enemy's*/
+            ProcessDefence(currentComboAttack.attackId);
             //enemy.SetIncomingPlayerAttack(true);
+            yield return new WaitForSeconds(currentComboAttack.speed);
         }
 
     }
-
-    public void ProcessDefence(AttackInput.attackInput currentAttack)
+    bool defended = false;
+    bool failed = false;
+    float elapsed = 0f;
+    Vector3 Defence = Vector3.zero;
+    AttackInput.attackInput incomingAttack;
+    public void ProcessDefence(int id)
     {
-        bool didParry = false;
-        bool didBlock = false;
-        //Parry, Block ve Hasar hesaplamaları burada yapılır.
-        if (didParry)
-        {
-            //Parrylenmiş attack'ın işlemleri burada yapılır.
-            Debug.Log("Parrylendi!");
-        }
-        else if (didBlock)
-        {
-            //Blocklanmış attack'ın işlemleri burada yapılır.
-            GameStateController_sc.decrementPlayerHealth(currentAttack.attackDamage * blockDamageReduction);
+        AttackInput.attackInput currentAttack = GameStateController_sc.Attacks[id];
+        incomingAttack = currentAttack;
 
+
+    }
+    IEnumerator ProcessParry(AttackInput.attackInput currentAttack)
+    {
+        elapsed = 0;
+        defended = false;
+        failed = false;
+        if (currentAttack.attackId != 5)
+        {
+            while (elapsed < currentAttack.speed / 3 || failed)
+            {
+                if (defended || failed) break;
+                elapsed += Time.deltaTime;
+                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
+                yield return null;
+            }
+            while (elapsed < currentAttack.speed || failed)
+            {
+                if (defended || failed) break;
+                elapsed += Time.deltaTime;
+                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
+                yield return null;
+            }
         }
         else
         {
-            //Doğrudan yenilen attackın hasar hesaplamaları burada yapılır.
-            GameStateController_sc.decrementPlayerHealth(currentAttack.attackDamage);
-
+            while (elapsed < currentAttack.speed || failed)
+            {
+                if (defended || failed) break;
+                elapsed += Time.deltaTime;
+                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
+                yield return null;
+            }
         }
+        if (!defended || failed) GameStateController_sc.decrementPlayerHealth((int)currentAttack.attackDamage);
+
     }
+    public void OnDefence(InputValue value)
+    {
+        Defence = value.Get<Vector3>();
+        if (GameStateController_sc.getGamePhase() == GamePhase.gamePhase.playerDefence)
+        {
+
+            if (Defence == Vector3.zero) return;
+
+            switch (incomingAttack.attackId)
+            {
+
+                case 0:
+                    if (Defence.y == 1)
+                    {
+                        if (elapsed < incomingAttack.speed / 3)
+                        {
+
+                        }
+                        else if (elapsed < incomingAttack.speed)
+                        {
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage*blockDamageReduction);
+
+                        }
+                        defended = true;
+                    }
+                    break;
+                case 1:
+                    if (Defence.x == -1)
+                    {
+                        if (elapsed < incomingAttack.speed / 3)
+                        {
+
+                        }
+                        else if (elapsed < incomingAttack.speed)
+                        {
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
+
+                        }
+                        defended = true;
+                    }
+                    break;
+                case 2:
+                    if (Defence.y == -1)
+                    {
+                        if (elapsed < incomingAttack.speed / 3)
+                        {
+
+                        }
+                        else if (elapsed < incomingAttack.speed)
+                        {
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
+
+                        }
+                        defended = true;
+                    }
+                    break;
+                case 3:
+                    if (Defence.x == 1)
+                    {
+                        if (elapsed < incomingAttack.speed / 3)
+                        {
+
+                        }
+                        else if (elapsed < incomingAttack.speed)
+                        {
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage*blockDamageReduction);
+
+                        }
+                        defended = true;
+                    }
+                    break;
+                case 5:
+                    if (Defence.z == 1)
+                    {
+
+                        if (elapsed < incomingAttack.speed)
+                        {
+
+                        }
+                        defended = true;
+                    }
+                    break;
+            }
+            if (!defended)
+            {
+                failed = true;
+            }
+        }
+    } 
 }
