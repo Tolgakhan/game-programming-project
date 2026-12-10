@@ -22,53 +22,51 @@ public class Player_Controller : MonoBehaviour
     {
 
         if (currentAttack.spendPower)
-<<<<<<< Updated upstream
-        {   
-            if(GameStateController_sc.getPlayerPower()>=50)
-
-=======
         {
             if (GameStateController_sc.getPlayerPower() >= 50)
->>>>>>> Stashed changes
+
             {
-                if (currentAttack.attackId == 4)//idler değiştirilebilir.
+                if (GameStateController_sc.getPlayerPower() >= 50)
                 {
-                    //Combo attack için gerekli işlemler burada yapılır.
-                    //3 rastgele basit attack seç  ve bunlar için ProcessAttack fonksiyonunu çağır.
-                    ProcessCombo();
+                    if (currentAttack.attackId == 4)//idler değiştirilebilir.
+                    {
+                        //Combo attack için gerekli işlemler burada yapılır.
+                        //3 rastgele basit attack seç  ve bunlar için ProcessAttack fonksiyonunu çağır.
+                        StartCoroutine(ProcessCombo());
+
+                    }
+                    else if (currentAttack.attackId == 5)
+                    {
+                        //Heavy attack için gerekli işlemler burada yapılır.
+                    }
+                    GameStateController_sc.incrementPlayerPower(-50);
 
                 }
-                else if (currentAttack.attackId == 5)
-                {
-                    //Heavy attack için gerekli işlemler burada yapılır.
-                }
-                GameStateController_sc.incrementPlayerPower(-50);
 
+            }
+            else
+            {
+                yield return new WaitForSeconds(currentAttack.speed);
+            }
+            /*Enemy's*/
+            ProcessDefence(currentAttack.attackId);
+            //enemy.SetIncomingPlayerAttack(true);
+
+        }
+        IEnumerator ProcessCombo()
+        {
+            AttackInput.attackInput currentComboAttack;
+            for (int i = 0; i < 3; i++)
+            {
+                int randAttackId = UnityEngine.Random.Range(0, 4);
+                currentComboAttack = GameStateController_sc.Attacks[randAttackId];
+                /*Enemy's*/
+                ProcessDefence(currentComboAttack.attackId);
+                //enemy.SetIncomingPlayerAttack(true);
+                yield return new WaitForSeconds(currentComboAttack.speed);
             }
 
         }
-        else
-        {
-            yield return new WaitForSeconds(currentAttack.speed);
-        }
-        /*Enemy's*/
-        ProcessDefence(currentAttack.attackId);
-        //enemy.SetIncomingPlayerAttack(true);
-
-    }
-    IEnumerator ProcessCombo()
-    {
-        AttackInput.attackInput currentComboAttack;
-        for (int i = 0; i < 3; i++)
-        {
-            int randAttackId = UnityEngine.Random.Range(0, 4);
-            currentComboAttack = GameStateController_sc.Attacks[randAttackId];
-            /*Enemy's*/
-            ProcessDefence(currentComboAttack.attackId);
-            //enemy.SetIncomingPlayerAttack(true);
-            yield return new WaitForSeconds(currentComboAttack.speed);
-        }
-
     }
     bool defended = false;
     bool failed = false;
@@ -77,9 +75,8 @@ public class Player_Controller : MonoBehaviour
     AttackInput.attackInput incomingAttack;
     public void ProcessDefence(int id)
     {
-        AttackInput.attackInput currentAttack = GameStateController_sc.Attacks[id];
-        incomingAttack = currentAttack;
-
+        incomingAttack = GameStateController_sc.Attacks[id];
+        StartCoroutine(ProcessParry(incomingAttack));
 
     }
     IEnumerator ProcessParry(AttackInput.attackInput currentAttack)
