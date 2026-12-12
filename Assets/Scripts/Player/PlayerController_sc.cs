@@ -5,15 +5,16 @@ using Unity.Burst.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 public class Player_Controller : MonoBehaviour
 {
+
     float blockDamageReduction = 0.2f;//Oyunu dengelemek için sonradan değiştirilebilir.
                                       //[SerializeField] private EnemyController_sc enemy;
 
     public void ProcessAttack(int id)
     {
         AttackInput.attackInput currentAttack = GameStateController_sc.Attacks[id];
-
         GameStateController_sc.nextGamePhase();
         StartCoroutine(ProcessAttackWait(currentAttack));
 
@@ -44,16 +45,18 @@ public class Player_Controller : MonoBehaviour
                 }
 
             }
-            else
-            {
-                yield return new WaitForSeconds(currentAttack.speed);
-            }
-            /*Enemy's*/
-            ProcessDefence(currentAttack.attackId);
-            //enemy.SetIncomingPlayerAttack(true);
-
         }
-        IEnumerator ProcessCombo()
+        else
+        {
+            yield return new WaitForSeconds(currentAttack.speed);
+        }
+        yield return new WaitForSeconds(5f);
+
+        /*Enemy's*/
+        ProcessDefence(currentAttack.attackId);
+        //enemy.SetIncomingPlayerAttack(true);
+    }
+    IEnumerator ProcessCombo()
         {
             AttackInput.attackInput currentComboAttack;
             for (int i = 0; i < 3; i++)
@@ -67,7 +70,7 @@ public class Player_Controller : MonoBehaviour
             }
 
         }
-    }
+
     bool defended = false;
     bool failed = false;
     float elapsed = 0f;
@@ -75,12 +78,14 @@ public class Player_Controller : MonoBehaviour
     AttackInput.attackInput incomingAttack;
     public void ProcessDefence(int id)
     {
+
         incomingAttack = GameStateController_sc.Attacks[id];
         StartCoroutine(ProcessParry(incomingAttack));
 
     }
     IEnumerator ProcessParry(AttackInput.attackInput currentAttack)
     {
+
         elapsed = 0;
         defended = false;
         failed = false;
@@ -98,6 +103,7 @@ public class Player_Controller : MonoBehaviour
                 if (defended || failed) break;
                 elapsed += Time.deltaTime;
                 float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
+
                 yield return null;
             }
         }
@@ -112,10 +118,10 @@ public class Player_Controller : MonoBehaviour
             }
         }
         if (!defended || failed) GameStateController_sc.decrementPlayerHealth((int)currentAttack.attackDamage);
-
     }
     public void OnDefence(InputValue value)
     {
+
         Defence = value.Get<Vector3>();
         if (GameStateController_sc.getGamePhase() == GamePhase.gamePhase.playerDefence)
         {
@@ -161,6 +167,7 @@ public class Player_Controller : MonoBehaviour
                         if (elapsed < incomingAttack.speed / 3)
                         {
 
+
                         }
                         else if (elapsed < incomingAttack.speed)
                         {
@@ -200,6 +207,7 @@ public class Player_Controller : MonoBehaviour
             if (!defended)
             {
                 failed = true;
+
             }
         }
     } 
