@@ -7,6 +7,12 @@ public class GameStateController_sc
     private static float enemyHealth = 100f;
     private static float playerPower = 0f;
     private static float enemyPower = 0f;
+	
+	[SerializeField] static float maxHealth = 100f;
+	[SerializeField] static float minHealth = 0f;
+	
+	[SerializeField] static float maxPower = 100f;
+	[SerializeField] static float minPower = 0f;
 
     private static float maxHealth = 100f;
     private static float minHealth = 0f;
@@ -123,20 +129,23 @@ public class GameStateController_sc
     }
     #endregion
 
-    public static float GetMaxHealth()
-    {
-        return maxHealth;
-    }
-    public static float GetMinHealth()
-    {
-        return minHealth;
-    }
-    public static float GetMaxPower()
-    {
-        return maxPower;
-    }
-    public static float GetMinPower()
-    {
-        return minPower;
-    }
+
+    
+public static float GetMaxHealth()
+{
+    return maxHealth;
 }
+public static float GetMinHealth()
+{
+    return minHealth;
+}
+public static float GetMaxPower()
+{
+    return maxPower;
+}
+public static float GetMinPower()
+{
+    return minPower;
+}
+}
+

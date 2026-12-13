@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -5,8 +6,27 @@ public class MainMenu_sc : MonoBehaviour
 {
     [SerializeField] GameObject mainMenuPanel;
     [SerializeField] GameObject infoMenuPanel;
-
-   public void exitGame()
+    [SerializeField] RectTransform[] mainMenuElements;
+    [SerializeField] Vector2[] mainMenuElementsPos;
+    [SerializeField] RectTransform[] infoMenuElements;
+    [SerializeField] Vector2[] infoMenuElementsPos;
+    
+    private void Start()
+    {
+        mainMenuPanel.SetActive(true);
+        infoMenuPanel.SetActive(false);
+        
+        for(int i = 0; i < mainMenuElements.Length; i++)
+        {
+            mainMenuElements[i].anchoredPosition = mainMenuElementsPos[i];
+        }
+        for(int i = 0; i < infoMenuElements.Length; i++)
+        {
+            infoMenuElements[i].anchoredPosition = infoMenuElementsPos[i];
+        }
+     
+    }
+    public void exitGame()
     {
         Application.Quit();
     }
