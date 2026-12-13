@@ -29,4 +29,8 @@ public class AITrainer_sc : MonoBehaviour
 
 
     }
+    public void SetAITrainerActive(bool isActive)
+    {
+        isAITrainerActive = isActive;
+    }
 }
