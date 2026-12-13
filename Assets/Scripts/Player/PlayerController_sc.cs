@@ -10,7 +10,7 @@ public class Player_Controller : MonoBehaviour
 {
 
     float blockDamageReduction = 0.2f;//Oyunu dengelemek için sonradan değiştirilebilir.
-                                      //[SerializeField] private EnemyController_sc enemy;
+    //[SerializeField] private EnemyController_sc enemy;
 
     public void ProcessAttack(int id)
     {
@@ -22,29 +22,21 @@ public class Player_Controller : MonoBehaviour
     IEnumerator ProcessAttackWait(AttackInput.attackInput currentAttack)
     {
 
-        if (currentAttack.spendPower)
+        if (currentAttack.spendPower && GameStateController_sc.getPlayerPower() >= 50)
         {
-            if (GameStateController_sc.getPlayerPower() >= 50)
 
+            if (currentAttack.attackId == 4)//idler değiştirilebilir.
             {
-                if (GameStateController_sc.getPlayerPower() >= 50)
-                {
-                    if (currentAttack.attackId == 4)//idler değiştirilebilir.
-                    {
-                        //Combo attack için gerekli işlemler burada yapılır.
-                        //3 rastgele basit attack seç  ve bunlar için ProcessAttack fonksiyonunu çağır.
-                        StartCoroutine(ProcessCombo());
-
-                    }
-                    else if (currentAttack.attackId == 5)
-                    {
-                        //Heavy attack için gerekli işlemler burada yapılır.
-                    }
-                    GameStateController_sc.incrementPlayerPower(-50);
-
-                }
+                //Combo attack için gerekli işlemler burada yapılır.
+                //3 rastgele basit attack seç  ve bunlar için ProcessAttack fonksiyonunu çağır.
+                StartCoroutine(ProcessCombo());
 
             }
+            else if (currentAttack.attackId == 5)
+            {
+                //Heavy attack için gerekli işlemler burada yapılır.
+            }
+            GameStateController_sc.incrementPlayerPower(-50);
         }
         else
         {
@@ -133,6 +125,7 @@ public class Player_Controller : MonoBehaviour
 
                 case 0:
                     if (Defence.y == 1)
+                    if (Defence.y == 1)//W
                     {
                         if (elapsed < incomingAttack.speed / 3)
                         {
@@ -148,6 +141,7 @@ public class Player_Controller : MonoBehaviour
                     break;
                 case 1:
                     if (Defence.x == -1)
+                    if (Defence.x == -1)//A
                     {
                         if (elapsed < incomingAttack.speed / 3)
                         {
@@ -159,10 +153,11 @@ public class Player_Controller : MonoBehaviour
 
                         }
                         defended = true;
+
                     }
                     break;
                 case 2:
-                    if (Defence.y == -1)
+                    if (Defence.y == -1)//S
                     {
                         if (elapsed < incomingAttack.speed / 3)
                         {
@@ -172,13 +167,14 @@ public class Player_Controller : MonoBehaviour
                         else if (elapsed < incomingAttack.speed)
                         {
                             GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
+                            Debug.Log("Block");
 
                         }
                         defended = true;
                     }
                     break;
                 case 3:
-                    if (Defence.x == 1)
+                    if (Defence.x == 1)//D
                     {
                         if (elapsed < incomingAttack.speed / 3)
                         {
@@ -193,7 +189,7 @@ public class Player_Controller : MonoBehaviour
                     }
                     break;
                 case 5:
-                    if (Defence.z == 1)
+                    if (Defence.z == 1)//K
                     {
 
                         if (elapsed < incomingAttack.speed)
