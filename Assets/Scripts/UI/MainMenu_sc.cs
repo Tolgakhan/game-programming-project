@@ -43,7 +43,7 @@ public class MainMenu_sc : MonoBehaviour
     }
 
 
-    public void loadTutorial()
+    public void loadTutorial() // Tutorial projeden çýkarýlabilir
     {
         SceneManager.LoadScene("Tutorial");
     }
@@ -55,7 +55,7 @@ public class MainMenu_sc : MonoBehaviour
 
     public void loadNewGame()
     {
-        SceneManager.LoadScene("GameUnTrainedAI");
+        SceneManager.LoadScene("GameUntrainedAI");
     }
   
 }
