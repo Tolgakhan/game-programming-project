@@ -14,6 +14,12 @@ public class GameStateController_sc
 	[SerializeField] static float maxPower = 100f;
 	[SerializeField] static float minPower = 0f;
 
+    private static float maxHealth = 100f;
+    private static float minHealth = 0f;
+
+    private static float maxPower = 100f;
+	private static float minPower = 0f;
+
 
     public static AttackInput.attackInput[] Attacks = new AttackInput.attackInput[]
     {
@@ -54,6 +60,7 @@ public class GameStateController_sc
     }
     public static void decrementPlayerHealth(float dec) // playerHealth azaltma fonksiyonu
     {
+
         playerHealth -= dec;
 		if(playerHealth<minHealth)playerHealth = minHealth;
     }
