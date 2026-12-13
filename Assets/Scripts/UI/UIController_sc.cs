@@ -150,6 +150,7 @@ public class UIController_sc : MonoBehaviour
  
     public void pauseGame()
     {
+        Time.timeScale = 0;
         gameUIElements.SetActive(false);
         pauseMenu.SetActive(true);
         GameStateController_sc.setGamePaused(true);
@@ -188,7 +189,7 @@ public class UIController_sc : MonoBehaviour
     }
     public void loadMainMenu()
     {
-         
+        MenuPanel.SetActive(true);
     }
     public void mainMenuConfirm(bool confirm)
     {
