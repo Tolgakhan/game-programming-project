@@ -8,7 +8,6 @@ public class Player_Controller : MonoBehaviour
 {
     float blockDamageReduction = 0.2f; // Oyunu dengelemek için sonradan değiştirilebilir.
     [SerializeField] private EnemyController_sc enemy;
-
     bool defended = false;
     bool failed = false;
     float elapsed = 0f;
@@ -36,7 +35,6 @@ public class Player_Controller : MonoBehaviour
     {
         ProcessDefence(enemyAttack.attackId);
     }
-
     public void ProcessAttack(int id)
     {
         AttackInput.attackInput currentAttack = GameStateController_sc.Attacks[id];
@@ -70,9 +68,9 @@ public class Player_Controller : MonoBehaviour
             enemy.SetIncomingPlayerAttack(false);
 
         yield return new WaitForSeconds(5f);
-
         // Oyuncu saldırısı tamamlandı -> Sıra AI saldırısına (playerDefence fazına) geçsin
         GameStateController_sc.nextGamePhase();
+        enemy.SetIncomingPlayerAttack(true);
     }
 
     IEnumerator ProcessCombo()
@@ -132,7 +130,11 @@ public class Player_Controller : MonoBehaviour
                     {
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
-                            GameStateController_sc.decrementPlayerHealth((int)(incomingAttack.attackDamage * blockDamageReduction));
+                            GameStateController_sc.incrementPlayerPower(20);
+                        }
+                        else if (elapsed < incomingAttack.speed)
+                        {
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage*blockDamageReduction);
                         }
                         defended = true;
                     }
@@ -142,7 +144,12 @@ public class Player_Controller : MonoBehaviour
                     {
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
-                            GameStateController_sc.decrementPlayerHealth((int)(incomingAttack.attackDamage * blockDamageReduction));
+                            GameStateController_sc.incrementPlayerPower(20);
+                        }
+                        else if (elapsed < incomingAttack.speed)
+                        {
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
+
                         }
                         defended = true;
                     }
@@ -152,7 +159,12 @@ public class Player_Controller : MonoBehaviour
                     {
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
-                            GameStateController_sc.decrementPlayerHealth((int)(incomingAttack.attackDamage * blockDamageReduction));
+                            GameStateController_sc.incrementPlayerPower(20);
+
+                        }
+                        else if (elapsed < incomingAttack.speed)
+                        {
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
                             Debug.Log("Block");
                         }
                         defended = true;
@@ -163,7 +175,12 @@ public class Player_Controller : MonoBehaviour
                     {
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
-                            GameStateController_sc.decrementPlayerHealth((int)(incomingAttack.attackDamage * blockDamageReduction));
+                            GameStateController_sc.incrementPlayerPower(20);
+                        }
+                        else if (elapsed < incomingAttack.speed)
+                        {
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage*blockDamageReduction);
+
                         }
                         defended = true;
                     }
