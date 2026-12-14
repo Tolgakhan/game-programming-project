@@ -10,6 +10,8 @@ public class MainMenu_sc : MonoBehaviour
     [SerializeField] Vector2[] mainMenuElementsPos;
     [SerializeField] RectTransform[] infoMenuElements;
     [SerializeField] Vector2[] infoMenuElementsPos;
+    [SerializeField] GameObject ExitPanel;
+    
 
     private void Start()
     {
@@ -26,10 +28,7 @@ public class MainMenu_sc : MonoBehaviour
         }
      
     }
-    public void exitGame()
-    {
-        Application.Quit();
-    }
+  
 
     public void showInfo()
     {
@@ -59,5 +58,21 @@ public class MainMenu_sc : MonoBehaviour
         GameStateController_sc.SetIsTrained(false);
         SceneManager.LoadScene("Game");
     }
-  
+
+    public void exitGame()
+    {
+        ExitPanel.SetActive(true);
+    }
+    public void exitGameConfirm(bool confirm)
+    {
+        if (confirm)
+        {
+            Application.Quit();
+        }
+        else
+        {
+            ExitPanel.SetActive(false);
+        }
+    }
+
 }
