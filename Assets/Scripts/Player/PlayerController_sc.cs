@@ -98,32 +98,11 @@ public class Player_Controller : MonoBehaviour
         defended = false;
         failed = false;
 
-        if (currentAttack.attackId != 5)
+        while (elapsed < currentAttack.speed || failed)
         {
-            while (elapsed < currentAttack.speed / 3 || failed)
-            {
-                if (defended || failed) break;
-                elapsed += Time.deltaTime;
-                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
-                yield return null;
-            }
-            while (elapsed < currentAttack.speed || failed)
-            {
-                if (defended || failed) break;
-                elapsed += Time.deltaTime;
-                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
-                yield return null;
-            }
-        }
-        else
-        {
-            while (elapsed < currentAttack.speed || failed)
-            {
-                if (defended || failed) break;
-                elapsed += Time.deltaTime;
-                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
-                yield return null;
-            }
+            if (defended || failed) break;
+            elapsed += Time.deltaTime;
+            yield return null;
         }
 
         if (!defended || failed)
@@ -149,7 +128,7 @@ public class Player_Controller : MonoBehaviour
             switch (incomingAttack.attackId)
             {
                 case 0:
-                    if (Defence.y == 1) // W
+                    if (Defence.y == 1)//W
                     {
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
@@ -159,7 +138,7 @@ public class Player_Controller : MonoBehaviour
                     }
                     break;
                 case 1:
-                    if (Defence.x == -1) // A
+                    if (Defence.x == -1)//A
                     {
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
