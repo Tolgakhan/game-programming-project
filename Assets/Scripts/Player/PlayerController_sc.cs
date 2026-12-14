@@ -113,6 +113,7 @@ public class Player_Controller : MonoBehaviour
         {
             // Oyuncu saldırıyı parry/block ile savuşturdu -> AI'a ceza ver
             if (enemy != null) enemy.GiveExternalReward(-0.5f);
+
         }
     }
 
