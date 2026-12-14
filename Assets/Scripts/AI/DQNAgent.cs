@@ -44,7 +44,7 @@ public class DQNAgent
         public bool Done;
     }
 
-    [Serializable]
+    [Serializable] // Bu sınıf, model ağırlıklarını JSON formatında kaydetmek ve yüklemek için kullanılır.
     private class ModelWeights
     {
         public float[] w1;
@@ -126,12 +126,13 @@ public class DQNAgent
             qValues[k] = sum; // Linear Q-değeri
         }
 
-        return qValues;
+        return qValues; 
     }
 
     public int SelectAction(float[] state)
     {
         // Epsilon-Greedy: Başlangıçta rastgele, zamanla öğrenilmiş en iyi aksiyon
+        // Epsilon değeri, eğitim ilerledikçe azalır ve ajan daha fazla öğrenir.
         if (rng.NextDouble() < Epsilon)
             return rng.Next(OutputSize);
 

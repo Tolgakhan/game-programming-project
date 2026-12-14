@@ -7,6 +7,7 @@ public class GameStateController_sc
     private static float enemyHealth = 100f;
     private static float playerPower = 0f;
     private static float enemyPower = 0f;
+    private static bool isTrainedAI;
 	
 	[SerializeField] static float maxHealth = 100f;
 	[SerializeField] static float minHealth = 0f;
@@ -18,14 +19,14 @@ public class GameStateController_sc
 
     public static AttackInput.attackInput[] Attacks = new AttackInput.attackInput[]
     {
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 0, spendPower = false},
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 1, spendPower = false},
+        new AttackInput.attackInput{speed = 1.5f, attackDamage = 5, attackId = 0, spendPower = false},
+        new AttackInput.attackInput{speed = 2.5f, attackDamage = 10, attackId = 1, spendPower = false},
         new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 2, spendPower = false},
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 3, spendPower = false},
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 4, spendPower = true},
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 5, spendPower = true}
+        new AttackInput.attackInput{speed = 2, attackDamage = 5, attackId = 3, spendPower = false},
+        new AttackInput.attackInput{speed = 0, attackDamage = 0, attackId = 4, spendPower = true},
+        new AttackInput.attackInput{speed = 2, attackDamage = 20, attackId = 5, spendPower = true}
     };
-
+    
     
     private static GamePhase.gamePhase currentGamePhase;
 
@@ -125,7 +126,15 @@ public class GameStateController_sc
     #endregion
 
 
-    
+public static void SetIsTrained(bool isTrained)
+    {
+        isTrainedAI = isTrained;
+    }
+public static bool GetIsTrained()
+    {
+        return isTrainedAI;
+    }
+
 public static float GetMaxHealth()
 {
     return maxHealth;

@@ -172,7 +172,7 @@ public class UIController_sc : MonoBehaviour
             pauseGame();
         }
     }
-    public void exitGame() // oyuncuya emin misin diye sorma olacak
+    public void exitGame()
     {
         ExitPanel.SetActive(true);
     }

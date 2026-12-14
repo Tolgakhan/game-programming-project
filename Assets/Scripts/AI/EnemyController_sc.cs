@@ -24,7 +24,6 @@ public class EnemyController_sc : MonoBehaviour
     [Tooltip("Yapay zekanın karar alma sıklığı (saniye)")]
     public float decisionInterval = 0.5f;
 
-    // Diğer ekip arkadaşlarının (Işık & Kerem) dinleyebileceği olaylar
     public event Action<AttackInput.attackInput> OnEnemyAttackSelected;
     public event Action OnEnemyDefenceSelected;
 
