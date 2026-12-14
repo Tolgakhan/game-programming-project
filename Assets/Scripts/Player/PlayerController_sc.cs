@@ -9,7 +9,7 @@ public class Player_Controller : MonoBehaviour
 {
 
     float blockDamageReduction = 0.2f;//Oyunu dengelemek için sonradan değiştirilebilir.
-    //[SerializeField] private EnemyController_sc enemy;
+    [SerializeField] private EnemyController_sc enemy;
 
     public void ProcessAttack(int id)
     {
@@ -42,10 +42,12 @@ public class Player_Controller : MonoBehaviour
             yield return new WaitForSeconds(currentAttack.speed);
         }
         yield return new WaitForSeconds(5f);
+        GameStateController_sc.nextGamePhase();
+        GameStateController_sc.nextGamePhase();
 
         /*Enemy's*/
         ProcessDefence(currentAttack.attackId);
-        //enemy.SetIncomingPlayerAttack(true);
+        enemy.SetIncomingPlayerAttack(true);
     }
     IEnumerator ProcessCombo()
         {
@@ -105,7 +107,7 @@ public class Player_Controller : MonoBehaviour
                     {
                         if (elapsed < incomingAttack.speed / 3)
                         {
-
+                            GameStateController_sc.incrementPlayerPower(20);
                         }
                         else if (elapsed < incomingAttack.speed)
                         {
@@ -120,7 +122,7 @@ public class Player_Controller : MonoBehaviour
                     {
                         if (elapsed < incomingAttack.speed / 3)
                         {
-
+                            GameStateController_sc.incrementPlayerPower(20);
                         }
                         else if (elapsed < incomingAttack.speed)
                         {
@@ -136,7 +138,7 @@ public class Player_Controller : MonoBehaviour
                     {
                         if (elapsed < incomingAttack.speed / 3)
                         {
-
+                            GameStateController_sc.incrementPlayerPower(20);
 
                         }
                         else if (elapsed < incomingAttack.speed)
@@ -153,7 +155,7 @@ public class Player_Controller : MonoBehaviour
                     {
                         if (elapsed < incomingAttack.speed / 3)
                         {
-
+                            GameStateController_sc.incrementPlayerPower(20);
                         }
                         else if (elapsed < incomingAttack.speed)
                         {
