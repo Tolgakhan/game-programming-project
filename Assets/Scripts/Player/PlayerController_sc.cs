@@ -80,33 +80,11 @@ public class Player_Controller : MonoBehaviour
         elapsed = 0;
         defended = false;
         failed = false;
-        if (currentAttack.attackId != 5)
+        while (elapsed < currentAttack.speed || failed)
         {
-            while (elapsed < currentAttack.speed / 3 || failed)
-            {
-                if (defended || failed) break;
-                elapsed += Time.deltaTime;
-                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
-                yield return null;
-            }
-            while (elapsed < currentAttack.speed || failed)
-            {
-                if (defended || failed) break;
-                elapsed += Time.deltaTime;
-                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
-
-                yield return null;
-            }
-        }
-        else
-        {
-            while (elapsed < currentAttack.speed || failed)
-            {
-                if (defended || failed) break;
-                elapsed += Time.deltaTime;
-                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
-                yield return null;
-            }
+            if (defended || failed) break;
+            elapsed += Time.deltaTime;
+            yield return null;
         }
         if (!defended || failed) GameStateController_sc.decrementPlayerHealth((int)currentAttack.attackDamage);
     }
@@ -123,7 +101,6 @@ public class Player_Controller : MonoBehaviour
             {
 
                 case 0:
-                    if (Defence.y == 1)
                     if (Defence.y == 1)//W
                     {
                         if (elapsed < incomingAttack.speed / 3)
@@ -139,7 +116,6 @@ public class Player_Controller : MonoBehaviour
                     }
                     break;
                 case 1:
-                    if (Defence.x == -1)
                     if (Defence.x == -1)//A
                     {
                         if (elapsed < incomingAttack.speed / 3)
