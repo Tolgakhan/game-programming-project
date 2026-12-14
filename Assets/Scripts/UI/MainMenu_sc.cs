@@ -10,7 +10,7 @@ public class MainMenu_sc : MonoBehaviour
     [SerializeField] Vector2[] mainMenuElementsPos;
     [SerializeField] RectTransform[] infoMenuElements;
     [SerializeField] Vector2[] infoMenuElementsPos;
-    
+
     private void Start()
     {
         mainMenuPanel.SetActive(true);
@@ -50,12 +50,14 @@ public class MainMenu_sc : MonoBehaviour
 
     public void loadTrainedAI()
     {
-        SceneManager.LoadScene("GameTrainedAI");
+        GameStateController_sc.SetIsTrained(true);
+        SceneManager.LoadScene("Game");
     }
 
     public void loadNewGame()
     {
-        SceneManager.LoadScene("GameUntrainedAI");
+        GameStateController_sc.SetIsTrained(false);
+        SceneManager.LoadScene("Game");
     }
   
 }

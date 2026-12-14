@@ -7,6 +7,7 @@ public class GameStateController_sc
     private static float enemyHealth = 100f;
     private static float playerPower = 0f;
     private static float enemyPower = 0f;
+    private static bool isTrainedAI;
 	
 	[SerializeField] static float maxHealth = 100f;
 	[SerializeField] static float minHealth = 0f;
@@ -125,7 +126,15 @@ public class GameStateController_sc
     #endregion
 
 
-    
+public static void SetIsTrained(bool isTrained)
+    {
+        isTrainedAI = isTrained;
+    }
+public static bool GetIsTrained()
+    {
+        return isTrainedAI;
+    }
+
 public static float GetMaxHealth()
 {
     return maxHealth;
