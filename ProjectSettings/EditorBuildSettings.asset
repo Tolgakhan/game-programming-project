@@ -15,5 +15,6 @@ EditorBuildSettings:
     path: Assets/Scenes/GameUntrainedAI.unity
     guid: 2931c09bf1833c540817381fe6d9258f
   m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: 829141810709f884e90bd08ae0a86a4b, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: dee8dc94b734dfa4991268635fab9ee2, type: 3}
   m_UseUCBPForAssetBundles: 0
