@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 public class Player_Controller : MonoBehaviour
 {
-    float blockDamageReduction = 0.2f; // Oyunu dengelemek için sonradan değiştirilebilir.
+    float blockDamageReduction = 0.5f; // Oyunu dengelemek için sonradan değiştirilebilir.
     [SerializeField] private EnemyController_sc enemy;
     bool defended = false;
     bool failed = false;
@@ -57,7 +57,7 @@ public class Player_Controller : MonoBehaviour
             }
             GameStateController_sc.incrementPlayerPower(-50);
         }
-        else
+        else if(!currentAttack.spendPower)
         {
             yield return new WaitForSeconds(currentAttack.speed);
         }
@@ -94,7 +94,7 @@ public class Player_Controller : MonoBehaviour
         defended = false;
         failed = false;
 
-        while (elapsed < currentAttack.speed || failed)
+        while (elapsed < currentAttack.speed)
         {
             if (defended || failed) break;
             elapsed += Time.deltaTime;
