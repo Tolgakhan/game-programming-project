@@ -209,90 +209,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &682704507
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 682704508}
-  - component: {fileID: 682704510}
-  - component: {fileID: 682704511}
-  - component: {fileID: 682704512}
-  m_Layer: 0
-  m_Name: EnemyAI
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &682704508
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 682704507}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 236.3797, y: 193.98505, z: -143.54669}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &682704510
+--- !u!114 &682704511 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 7187186824393040817, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+  m_PrefabInstance: {fileID: 804065913371484522}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 682704507}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a01f9514983542645b6ee621bc730f9b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SandboxTrainer_sc
-  enemyController: {fileID: 682704511}
-  totalEpisodes: 300
-  maxStepsPerEpisode: 60
-  logInterval: 25
---- !u!114 &682704511
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 682704507}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbe1a3546849d0a4394c5909d2121754, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GameAI::EnemyController_sc
-  isTrainedMode: 1
-  modelFileName: enemy_dqn_model.json
-  pretrainedModelFile: {fileID: 4900000, guid: 1780f534e29ac2b4296ae99574666ca3, type: 3}
-  specialAttackPowerCost: 50
-  powerGainPerNormalAttack: 20
-  decisionInterval: 0.5
---- !u!114 &682704512
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 682704507}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da30343c98ecbd54ea4c848a665944d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: GameAI::RealMatchTrainer_sc
-  enemyController: {fileID: 682704511}
-  aiTrainer: {fileID: 568370113}
-  trainingTimeScale: 20
-  targetMatches: 60
 --- !u!1 &1391917747
 GameObject:
   m_ObjectHideFlags: 0
@@ -482,12 +409,73 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &804065913371484522
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 236.3797
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 193.98505
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -143.54669
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4689194295980794854, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: aiTrainer
+      value: 
+      objectReference: {fileID: 568370113}
+    - target: {fileID: 7135111397868430548, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_Name
+      value: EnemyAI
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1882605980}
   - {fileID: 1391917749}
-  - {fileID: 682704508}
+  - {fileID: 804065913371484522}
   - {fileID: 602788579}
   - {fileID: 568370114}

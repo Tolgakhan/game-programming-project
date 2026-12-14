@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7135111397868430548
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 90975379474353747}
+  - component: {fileID: 7187186824393040817}
+  - component: {fileID: 8837879335934001151}
+  - component: {fileID: 4689194295980794854}
+  - component: {fileID: 8067396483523497949}
+  m_Layer: 0
+  m_Name: EnemyAI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &90975379474353747
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135111397868430548}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 236.3797, y: 193.98505, z: -143.54669}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7187186824393040817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135111397868430548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe1a3546849d0a4394c5909d2121754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameAI::EnemyController_sc
+  isTrainedMode: 1
+  modelFileName: enemy_dqn_model.json
+  pretrainedModelFile: {fileID: 4900000, guid: 1780f534e29ac2b4296ae99574666ca3, type: 3}
+  specialAttackPowerCost: 50
+  powerGainPerNormalAttack: 20
+  decisionInterval: 0.5
+--- !u!114 &8837879335934001151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135111397868430548}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a01f9514983542645b6ee621bc730f9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SandboxTrainer_sc
+  enemyController: {fileID: 7187186824393040817}
+  totalEpisodes: 300
+  maxStepsPerEpisode: 60
+  logInterval: 25
+--- !u!114 &4689194295980794854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135111397868430548}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da30343c98ecbd54ea4c848a665944d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameAI::RealMatchTrainer_sc
+  enemyController: {fileID: 7187186824393040817}
+  aiTrainer: {fileID: 0}
+  trainingTimeScale: 20
+  targetMatches: 60
+--- !u!114 &8067396483523497949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135111397868430548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0e7a154d60b77b438bfbc5dc84ce427, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameAI::SelfPlayTrainer_sc
+  enemyController: {fileID: 7187186824393040817}
+  totalEpisodes: 500
+  maxStepsPerEpisode: 80
+  logInterval: 50
+  parrySuccessChance: 0.35
