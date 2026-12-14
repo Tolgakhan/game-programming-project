@@ -18,14 +18,14 @@ public class GameStateController_sc
 
     public static AttackInput.attackInput[] Attacks = new AttackInput.attackInput[]
     {
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 0, spendPower = false},
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 1, spendPower = false},
+        new AttackInput.attackInput{speed = 1.5f, attackDamage = 5, attackId = 0, spendPower = false},
+        new AttackInput.attackInput{speed = 2.5f, attackDamage = 10, attackId = 1, spendPower = false},
         new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 2, spendPower = false},
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 3, spendPower = false},
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 4, spendPower = true},
-        new AttackInput.attackInput{speed = 2, attackDamage = 10, attackId = 5, spendPower = true}
+        new AttackInput.attackInput{speed = 2, attackDamage = 5, attackId = 3, spendPower = false},
+        new AttackInput.attackInput{speed = 0, attackDamage = 0, attackId = 4, spendPower = true},
+        new AttackInput.attackInput{speed = 2, attackDamage = 20, attackId = 5, spendPower = true}
     };
-
+    
     
     private static GamePhase.gamePhase currentGamePhase;
 
