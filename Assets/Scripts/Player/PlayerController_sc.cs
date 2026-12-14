@@ -13,7 +13,6 @@ public class Player_Controller : MonoBehaviour
     float elapsed = 0f;
     Vector3 Defence = Vector3.zero;
     AttackInput.attackInput incomingAttack;
-
     private void OnEnable()
     {
         if (enemy != null)
@@ -21,7 +20,6 @@ public class Player_Controller : MonoBehaviour
             enemy.OnEnemyAttackSelected += HandleEnemyAttack;
         }
     }
-
     private void OnDisable()
     {
         if (enemy != null)
@@ -70,6 +68,7 @@ public class Player_Controller : MonoBehaviour
         yield return new WaitForSeconds(5f);
         // Oyuncu saldırısı tamamlandı -> Sıra AI saldırısına (playerDefence fazına) geçsin
         GameStateController_sc.nextGamePhase();
+
     }
 
     IEnumerator ProcessCombo()
@@ -112,7 +111,6 @@ public class Player_Controller : MonoBehaviour
         {
             // Oyuncu saldırıyı parry/block ile savuşturdu -> AI'a ceza ver
             if (enemy != null) enemy.GiveExternalReward(-0.5f);
-
         }
     }
 
@@ -131,7 +129,6 @@ public class Player_Controller : MonoBehaviour
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
                             GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
-
                         }
                         else if (elapsed < incomingAttack.speed / 3)
                         {
@@ -147,7 +144,6 @@ public class Player_Controller : MonoBehaviour
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
                             GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
-
                         }
                         else if (elapsed < incomingAttack.speed / 3)
                         {
@@ -163,7 +159,6 @@ public class Player_Controller : MonoBehaviour
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
                             GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
-
                         }
                         else if (elapsed < incomingAttack.speed / 3)
                         {
@@ -179,7 +174,6 @@ public class Player_Controller : MonoBehaviour
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
                             GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
-
                         }
                         else if (elapsed < incomingAttack.speed / 3)
                         {
