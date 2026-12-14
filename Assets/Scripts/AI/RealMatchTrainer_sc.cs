@@ -26,7 +26,7 @@ public class RealMatchTrainer_sc : MonoBehaviour
         if (aiTrainer == null)
             aiTrainer = FindFirstObjectByType<AITrainer_sc>();
 
-        // Işık'ın eğitim botunu aktif et
+        // Eğitim botunu aktif et
         if (aiTrainer != null)
             aiTrainer.SetAITrainerActive(true);
 
