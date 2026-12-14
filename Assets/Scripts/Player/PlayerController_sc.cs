@@ -6,15 +6,13 @@ using UnityEngine.InputSystem;
 
 public class Player_Controller : MonoBehaviour
 {
-    float blockDamageReduction = 0.2f; // Oyunu dengelemek için sonradan değiştirilebilir.
+    float blockDamageReduction = 0.5f; // Oyunu dengelemek için sonradan değiştirilebilir.
     [SerializeField] private EnemyController_sc enemy;
-
     bool defended = false;
     bool failed = false;
     float elapsed = 0f;
     Vector3 Defence = Vector3.zero;
     AttackInput.attackInput incomingAttack;
-
     private void OnEnable()
     {
         if (enemy != null)
@@ -22,7 +20,6 @@ public class Player_Controller : MonoBehaviour
             enemy.OnEnemyAttackSelected += HandleEnemyAttack;
         }
     }
-
     private void OnDisable()
     {
         if (enemy != null)
@@ -36,7 +33,6 @@ public class Player_Controller : MonoBehaviour
     {
         ProcessDefence(enemyAttack.attackId);
     }
-
     public void ProcessAttack(int id)
     {
         AttackInput.attackInput currentAttack = GameStateController_sc.Attacks[id];
@@ -61,7 +57,7 @@ public class Player_Controller : MonoBehaviour
             }
             GameStateController_sc.incrementPlayerPower(-50);
         }
-        else
+        else if(!currentAttack.spendPower)
         {
             yield return new WaitForSeconds(currentAttack.speed);
         }
@@ -70,9 +66,9 @@ public class Player_Controller : MonoBehaviour
             enemy.SetIncomingPlayerAttack(false);
 
         yield return new WaitForSeconds(5f);
-
         // Oyuncu saldırısı tamamlandı -> Sıra AI saldırısına (playerDefence fazına) geçsin
         GameStateController_sc.nextGamePhase();
+
     }
 
     IEnumerator ProcessCombo()
@@ -98,32 +94,11 @@ public class Player_Controller : MonoBehaviour
         defended = false;
         failed = false;
 
-        if (currentAttack.attackId != 5)
+        while (elapsed < currentAttack.speed)
         {
-            while (elapsed < currentAttack.speed / 3 || failed)
-            {
-                if (defended || failed) break;
-                elapsed += Time.deltaTime;
-                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
-                yield return null;
-            }
-            while (elapsed < currentAttack.speed || failed)
-            {
-                if (defended || failed) break;
-                elapsed += Time.deltaTime;
-                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
-                yield return null;
-            }
-        }
-        else
-        {
-            while (elapsed < currentAttack.speed || failed)
-            {
-                if (defended || failed) break;
-                elapsed += Time.deltaTime;
-                float scale = (currentAttack.speed - elapsed) / currentAttack.speed;
-                yield return null;
-            }
+            if (defended || failed) break;
+            elapsed += Time.deltaTime;
+            yield return null;
         }
 
         if (!defended || failed)
@@ -149,21 +124,31 @@ public class Player_Controller : MonoBehaviour
             switch (incomingAttack.attackId)
             {
                 case 0:
-                    if (Defence.y == 1) // W
+                    if (Defence.y == 1)//W
                     {
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
-                            GameStateController_sc.decrementPlayerHealth((int)(incomingAttack.attackDamage * blockDamageReduction));
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
+                        }
+                        else if (elapsed < incomingAttack.speed / 3)
+                        {
+                            GameStateController_sc.incrementPlayerPower(20);
+
                         }
                         defended = true;
                     }
                     break;
                 case 1:
-                    if (Defence.x == -1) // A
+                    if (Defence.x == -1)//A
                     {
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
-                            GameStateController_sc.decrementPlayerHealth((int)(incomingAttack.attackDamage * blockDamageReduction));
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
+                        }
+                        else if (elapsed < incomingAttack.speed / 3)
+                        {
+                            GameStateController_sc.incrementPlayerPower(20);
+
                         }
                         defended = true;
                     }
@@ -173,8 +158,12 @@ public class Player_Controller : MonoBehaviour
                     {
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
-                            GameStateController_sc.decrementPlayerHealth((int)(incomingAttack.attackDamage * blockDamageReduction));
-                            Debug.Log("Block");
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
+                        }
+                        else if (elapsed < incomingAttack.speed / 3)
+                        {
+                            GameStateController_sc.incrementPlayerPower(20);
+
                         }
                         defended = true;
                     }
@@ -184,7 +173,12 @@ public class Player_Controller : MonoBehaviour
                     {
                         if (elapsed >= incomingAttack.speed / 3 && elapsed < incomingAttack.speed)
                         {
-                            GameStateController_sc.decrementPlayerHealth((int)(incomingAttack.attackDamage * blockDamageReduction));
+                            GameStateController_sc.decrementPlayerHealth((int)incomingAttack.attackDamage * blockDamageReduction);
+                        }
+                        else if (elapsed < incomingAttack.speed / 3)
+                        {
+                            GameStateController_sc.incrementPlayerPower(20);
+
                         }
                         defended = true;
                     }
