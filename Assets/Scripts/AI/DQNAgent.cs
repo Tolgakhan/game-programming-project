@@ -15,10 +15,21 @@ public class DQNAgent
     public float Gamma = 0.95f;
     public float LearningRate = 0.005f;
 
+    // Target Network (Hedef Ağ) güncelleme sıklığı
+    public int TargetUpdateFrequency = 50;
+    private int trainStepCounter = 0;
+
+    // Ana Ağ (Online Network) ağırlıkları
     private float[] w1; // InputSize * HiddenSize
     private float[] b1; // HiddenSize
     private float[] w2; // HiddenSize * OutputSize
     private float[] b2; // OutputSize
+
+    // Hedef Ağ (Target Network) ağırlıkları
+    private float[] targetW1;
+    private float[] targetB1;
+    private float[] targetW2;
+    private float[] targetB2;
 
     private readonly List<Experience> memory = new List<Experience>();
     private readonly int maxMemorySize = 5000;
@@ -58,6 +69,11 @@ public class DQNAgent
         w2 = new float[HiddenSize * OutputSize];
         b2 = new float[OutputSize];
 
+        targetW1 = new float[InputSize * HiddenSize];
+        targetB1 = new float[HiddenSize];
+        targetW2 = new float[HiddenSize * OutputSize];
+        targetB2 = new float[OutputSize];
+
         float scale1 = Mathf.Sqrt(2f / InputSize);
         for (int i = 0; i < w1.Length; i++)
             w1[i] = ((float)rng.NextDouble() * 2f - 1f) * scale1;
@@ -65,25 +81,48 @@ public class DQNAgent
         float scale2 = Mathf.Sqrt(2f / HiddenSize);
         for (int i = 0; i < w2.Length; i++)
             w2[i] = ((float)rng.NextDouble() * 2f - 1f) * scale2;
+
+        UpdateTargetNetwork();
+    }
+
+    /// <summary>
+    /// Ana ağın (Online Network) güncel ağırlıklarını Hedef Ağa (Target Network) kopyalar.
+    /// </summary>
+    public void UpdateTargetNetwork()
+    {
+        Array.Copy(w1, targetW1, w1.Length);
+        Array.Copy(b1, targetB1, b1.Length);
+        Array.Copy(w2, targetW2, w2.Length);
+        Array.Copy(b2, targetB2, b2.Length);
     }
 
     public float[] Forward(float[] state, out float[] hidden)
     {
+        return ForwardInternal(state, w1, b1, w2, b2, out hidden);
+    }
+
+    private float[] ForwardTarget(float[] state)
+    {
+        return ForwardInternal(state, targetW1, targetB1, targetW2, targetB2, out _);
+    }
+
+    private float[] ForwardInternal(float[] state, float[] weights1, float[] bias1, float[] weights2, float[] bias2, out float[] hidden)
+    {
         hidden = new float[HiddenSize];
         for (int j = 0; j < HiddenSize; j++)
         {
-            float sum = b1[j];
+            float sum = bias1[j];
             for (int i = 0; i < InputSize; i++)
-                sum += state[i] * w1[i * HiddenSize + j];
+                sum += state[i] * weights1[i * HiddenSize + j];
             hidden[j] = sum > 0f ? sum : 0f; // ReLU
         }
 
         float[] qValues = new float[OutputSize];
         for (int k = 0; k < OutputSize; k++)
         {
-            float sum = b2[k];
+            float sum = bias2[k];
             for (int j = 0; j < HiddenSize; j++)
-                sum += hidden[j] * w2[j * OutputSize + k];
+                sum += hidden[j] * weights2[j * OutputSize + k];
             qValues[k] = sum; // Linear Q-değeri
         }
 
@@ -140,7 +179,8 @@ public class DQNAgent
 
             if (!exp.Done)
             {
-                float[] nextQ = Forward(exp.NextState, out _);
+                // Hedef Q-değeri kararlılık için Target Network üzerinden hesaplanır
+                float[] nextQ = ForwardTarget(exp.NextState);
                 float maxNextQ = nextQ[0];
                 for (int i = 1; i < OutputSize; i++)
                     if (nextQ[i] > maxNextQ) maxNextQ = nextQ[i];
@@ -148,7 +188,7 @@ public class DQNAgent
                 target += Gamma * maxNextQ;
             }
 
-            // Gradient clipping ile stabil güncelleme
+            // Gradient clipping ile stabil güncelleme (yalnızca ana ağ güncellenir)
             float dOut = Mathf.Clamp(qValues[exp.Action] - target, -1f, 1f);
             float[] dHidden = new float[HiddenSize];
 
@@ -169,6 +209,12 @@ public class DQNAgent
 
                 b1[j] -= LearningRate * dHidden[j];
             }
+        }
+
+        trainStepCounter++;
+        if (trainStepCounter % TargetUpdateFrequency == 0)
+        {
+            UpdateTargetNetwork();
         }
 
         if (Epsilon > MinEpsilon)
@@ -207,8 +253,14 @@ public class DQNAgent
         if (!File.Exists(filePath)) return false;
 
         string json = File.ReadAllText(filePath);
-        ModelWeights data = JsonUtility.FromJson<ModelWeights>(json);
+        return LoadModelFromJson(json);
+    }
 
+    public bool LoadModelFromJson(string json)
+    {
+        if (string.IsNullOrEmpty(json)) return false;
+
+        ModelWeights data = JsonUtility.FromJson<ModelWeights>(json);
         if (data == null || data.w1 == null || data.w1.Length != w1.Length)
             return false;
 
@@ -217,22 +269,9 @@ public class DQNAgent
         w2 = data.w2;
         b2 = data.b2;
         Epsilon = data.epsilon;
+
+        // Model yüklendiğinde Target Network de senkronize edilir
+        UpdateTargetNetwork();
         return true;
     }
-
-    public bool LoadModelFromJson(string json)
-{
-    if (string.IsNullOrEmpty(json)) return false;
-
-    ModelWeights data = JsonUtility.FromJson<ModelWeights>(json);
-    if (data == null || data.w1 == null || data.w1.Length != w1.Length)
-        return false;
-
-    w1 = data.w1;
-    b1 = data.b1;
-    w2 = data.w2;
-    b2 = data.b2;
-    Epsilon = data.epsilon;
-    return true;
-}
 }
