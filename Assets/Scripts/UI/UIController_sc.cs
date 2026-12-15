@@ -45,7 +45,7 @@ public class UIController_sc : MonoBehaviour
     [SerializeField] GameObject MenuPanel;
     private Vector2 ExitPanelPos = new Vector2(0,0);
     private Vector2 MenuPanelPos = new Vector2(0,0);
-    [SerializeField] PlayerAnimator_sc playerAnimator;
+    [SerializeField] AnimationAndSound playerAnS;
 
     [SerializeField] Player_Controller playerController;
 
@@ -208,7 +208,7 @@ public class UIController_sc : MonoBehaviour
 
     public void ProcessAttack(int index)
     {
-       // StartCoroutine(playerAnimator.AnimationWait(index));
+        //StartCoroutine(playerAnS.ProcessAnS(index));
         playerController.ProcessAttack(index);
 
     }
