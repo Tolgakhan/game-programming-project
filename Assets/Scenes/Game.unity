@@ -6005,6 +6005,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GameAI::Player_Controller
   enemy: {fileID: 2021111381}
+  enableDamageDebug: 1
   uIController: {fileID: 1726508831}
 --- !u!114 &2131140339
 MonoBehaviour:
