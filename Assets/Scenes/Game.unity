@@ -481,8 +481,76 @@ PrefabInstance:
       addedObject: {fileID: 2131140336}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2131140335}
+      addedObject: {fileID: 2131140338}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2131140339}
   m_SourcePrefab: {fileID: 100100000, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
+--- !u!1001 &61643058
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.62002
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.44846
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 90975379474353747, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135111397868430548, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_Name
+      value: EnemyAI
+      objectReference: {fileID: 0}
+    - target: {fileID: 7187186824393040817, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: isTrainedMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8067396483523497949, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
 --- !u!1 &121282537
 GameObject:
   m_ObjectHideFlags: 0
@@ -840,9 +908,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1238642831}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1238642830}
   m_SourcePrefab: {fileID: 100100000, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
 --- !u!1 &257018701
 GameObject:
@@ -3333,21 +3398,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
   m_PrefabInstance: {fileID: 219774783}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1238642830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1238642829}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5c7862e743e511488887998f5d1d93f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: GameAI::EnemyAnimator
-  animator: {fileID: 1238642832}
-  AttackSFX: []
-  audioSource: {fileID: 1238642831}
 --- !u!82 &1238642831
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3445,11 +3495,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!95 &1238642832 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
-  m_PrefabInstance: {fileID: 219774783}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1247542542
 GameObject:
   m_ObjectHideFlags: 0
@@ -4475,7 +4520,6 @@ GameObject:
   - component: {fileID: 1726508830}
   - component: {fileID: 1726508829}
   - component: {fileID: 1726508828}
-  - component: {fileID: 1726508825}
   - component: {fileID: 1726508831}
   - component: {fileID: 1726508832}
   m_Layer: 5
@@ -4485,36 +4529,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1726508825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1726508824}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: dee8dc94b734dfa4991268635fab9ee2, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: 
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!114 &1726508828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4618,7 +4632,8 @@ MonoBehaviour:
   - {fileID: 121282539}
   ExitPanel: {fileID: 546977852}
   MenuPanel: {fileID: 1094320583}
-  playerAnimator: {fileID: 2131140335}
+  playerAnimator: {fileID: 0}
+  playerController: {fileID: 2131140338}
 --- !u!114 &1726508832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5460,6 +5475,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1991250101}
   m_CullTransparentMesh: 1
+--- !u!114 &2021111381 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7187186824393040817, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+  m_PrefabInstance: {fileID: 61643058}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe1a3546849d0a4394c5909d2121754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameAI::EnemyController_sc
 --- !u!1 &2022921682
 GameObject:
   m_ObjectHideFlags: 0
@@ -5864,32 +5890,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
   m_PrefabInstance: {fileID: 41704977}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &2131140333 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
-  m_PrefabInstance: {fileID: 41704977}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2131140335
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2131140332}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5c7862e743e511488887998f5d1d93f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: GameAI::EnemyAnimator
-  animator: {fileID: 2131140333}
-  AttackSFX:
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  audioSource: {fileID: 2131140336}
 --- !u!82 &2131140336
 AudioSource:
   m_ObjectHideFlags: 0
@@ -5992,6 +5992,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
   m_PrefabInstance: {fileID: 41704977}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2131140338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2131140332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e075dcb046e8be742905d76cca40ec61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameAI::Player_Controller
+  enemy: {fileID: 2021111381}
+  uIController: {fileID: 1726508831}
+--- !u!114 &2131140339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2131140332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: dee8dc94b734dfa4991268635fab9ee2, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: 
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -6002,3 +6046,4 @@ SceneRoots:
   - {fileID: 41704977}
   - {fileID: 219774783}
   - {fileID: 285895437}
+  - {fileID: 61643058}
