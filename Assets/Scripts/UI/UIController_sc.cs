@@ -143,10 +143,7 @@ public class UIController_sc : MonoBehaviour
     #endregion
 
     #region pauseMenu
-    public void OnPause()
-    {
-        swapGamePaused();
-    }
+
  
     public void pauseGame()
     {
@@ -157,6 +154,7 @@ public class UIController_sc : MonoBehaviour
     }
     public void UnPauseGame()
     {
+        Time.timeScale = 1;
         gameUIElements.SetActive(true);
         pauseMenu.SetActive(false);
         GameStateController_sc.setGamePaused(false);
@@ -195,6 +193,7 @@ public class UIController_sc : MonoBehaviour
     {
         if (confirm)
         {
+            Time.timeScale = 1;
             SceneManager.LoadScene("MainMenu");
         }
         else

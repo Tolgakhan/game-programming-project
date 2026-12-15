@@ -292,4 +292,9 @@ public class Player_Controller : MonoBehaviour
         }
     }
 
+
+    public void OnPause()
+    {
+       uIController.swapGamePaused();
+    }
 }

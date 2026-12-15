@@ -34,18 +34,18 @@ public class AnimationAndSound : MonoBehaviour
                 animator.ResetTrigger("Punch");
                 break;
             case 1:
-                animator.SetTrigger("Punch");
+                animator.SetTrigger("DropKick");
                 audioSource.clip = AttackSFX[index];
                 audioSource.Play();
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Punch");
+                animator.ResetTrigger("DropKick");
                 break;
             case 2:
-                animator.SetTrigger("Punch");
+                animator.SetTrigger("MmaKick");
                 audioSource.clip = AttackSFX[index];
                 audioSource.Play();
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Punch");
+                animator.ResetTrigger("MmaKick");
                 break;
             case 3:
                 animator.SetTrigger("HeavyPunch");
@@ -73,39 +73,32 @@ public class AnimationAndSound : MonoBehaviour
         switch (index)
         {
             case 0:
-                animator.SetTrigger("Dodge");
+                animator.SetTrigger("CenterBlock");
                 audioSource.clip = DefenceSFX[index];
                 audioSource.Play();
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Dodge");
+                animator.ResetTrigger("CenterBlock");
                 break;
             case 1:
-                animator.SetTrigger("Dodge");
+                animator.SetTrigger("BodyBlock");
                 audioSource.clip = DefenceSFX[index];
                 audioSource.Play();
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Dodge");
+                animator.ResetTrigger("BodyBlock");
                 break;
             case 2:
-                animator.SetTrigger("Dodge");
+                animator.SetTrigger("RightBlock");
                 audioSource.clip = DefenceSFX[index];
                 audioSource.Play();
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Dodge");
+                animator.ResetTrigger("RightBlock");
                 break;
             case 3:
-                animator.SetTrigger("Dodge");
+                animator.SetTrigger("OutwardBlock");
                 audioSource.clip = DefenceSFX[index];
                 audioSource.Play();
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Dodge");
-                break;
-            case 4:
-                animator.SetTrigger("Dodge");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
-                yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Dodge");
+                animator.ResetTrigger("OutwardBlock");
                 break;
             case 5:
                 animator.SetTrigger("Dodge");

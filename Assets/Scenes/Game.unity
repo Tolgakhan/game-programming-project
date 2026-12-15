@@ -911,6 +911,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1238642831}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1238642834}
   m_SourcePrefab: {fileID: 100100000, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
 --- !u!1 &257018701
 GameObject:
@@ -3411,6 +3414,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1238642834}
+        m_TargetAssemblyTypeName: AnimationAndSound, GameAI
+        m_MethodName: TestAttackAns
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 2131140340}
         m_TargetAssemblyTypeName: AnimationAndSound, GameAI
         m_MethodName: TestAttackAns
@@ -3905,6 +3920,39 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!95 &1238642832 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 4156215c5e6d2734283fdb349e5032df, type: 3}
+  m_PrefabInstance: {fileID: 219774783}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1238642834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238642829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5c7862e743e511488887998f5d1d93f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameAI::AnimationAndSound
+  animator: {fileID: 1238642832}
+  AttackSFX:
+  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
+  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
+  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
+  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
+  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
+  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
+  DefenceSFX:
+  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
+  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
+  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
+  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
+  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
+  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
+  audioSource: {fileID: 1238642831}
 --- !u!1 &1247542542
 GameObject:
   m_ObjectHideFlags: 0
@@ -5004,6 +5052,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1238642834}
+        m_TargetAssemblyTypeName: AnimationAndSound, GameAI
+        m_MethodName: TestDefenceAns
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 2131140340}
         m_TargetAssemblyTypeName: AnimationAndSound, GameAI
         m_MethodName: TestDefenceAns
