@@ -193,9 +193,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e075dcb046e8be742905d76cca40ec61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GameAI::Player_Controller
+  powerGainPerNormalAttack: 20
   enemy: {fileID: 682704511}
-  enableDamageDebug: 1
   uIController: {fileID: 0}
+  enableDamageDebug: 1
 --- !u!4 &602788579
 Transform:
   m_ObjectHideFlags: 0

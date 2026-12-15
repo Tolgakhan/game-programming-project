@@ -31,13 +31,12 @@ public class EnemyController_sc : MonoBehaviour
 
     private float decisionTimer;
     private bool isIncomingPlayerAttack = false;
-
-    // [DÜZELTME] Rakip saldırısı sürerken Update()'in 0.5 sn'de bir tekrar karar alıp
-    // üst üste saldırı spamlamasını ve boşa güç kasmasını/harcamasını önleyen kilit.
     private bool isEnemyAttackInProgress = false;
 
-    // [DÜZELTME] AI kendi saldırı fazında (playerDefence) üst üste geçersiz hamle seçerse
-    // oyunun/eğitimin sonsuz döngüde takılı kalmasını önleyen güvenlik sayacı.
+    // [DÜZELTME] Oyuncu saldırı fazında AI'ın her 0.5 sn'de bir üst üste Defence spamlamasını
+    // ve replay belleğini tek taraflı Defence ödülleriyle doldurmasını önleyen tur kilidi.
+    private bool hasDecidedForCurrentPlayerAttack = false;
+
     private int failedAttackAttemptsInDefencePhase = 0;
 
     private float[] lastState;
@@ -73,17 +72,31 @@ public class EnemyController_sc : MonoBehaviour
 
     private void Update()
     {
-        // [DÜZELTME] Oyun duraklatıldıysa veya rakibin saldırısı sürüyorsa yeni karar adımına girme.
         if (GameStateController_sc.getGamePaused() || isEnemyAttackInProgress) return;
 
         if (GameStateController_sc.getEnemyHealth() <= GameStateController_sc.GetMinHealth() ||
             GameStateController_sc.getPlayerHealth() <= GameStateController_sc.GetMinHealth())
             return;
 
+        GamePhase.gamePhase currentPhase = GameStateController_sc.getGamePhase();
+
+        // [DÜZELTME] Geçiş fazında (inBetween) karar alma; belleği gereksiz ceza verisiyle kirletme.
+        if (currentPhase == GamePhase.gamePhase.inBetween) return;
+
+        // [DÜZELTME] Oyuncu saldırı fazında yalnızca oyuncu saldırı başlattığında 1 kez savunma kararı ver.
+        if (currentPhase == GamePhase.gamePhase.playerAttack && (!isIncomingPlayerAttack || hasDecidedForCurrentPlayerAttack))
+            return;
+
         decisionTimer += Time.deltaTime;
         if (decisionTimer >= decisionInterval)
         {
             decisionTimer = 0f;
+
+            if (currentPhase == GamePhase.gamePhase.playerAttack)
+            {
+                hasDecidedForCurrentPlayerAttack = true;
+            }
+
             TakeDecisionStep();
         }
     }
@@ -109,6 +122,8 @@ public class EnemyController_sc : MonoBehaviour
     public void TakeDecisionStep()
     {
         float[] currentState = GetCurrentState();
+
+        // Aksiyon doğrudan DQN sinir ağından seçilir.
         int action = Agent.SelectAction(currentState);
 
         lastState = currentState;
@@ -196,8 +211,6 @@ public class EnemyController_sc : MonoBehaviour
         return 0f;
     }
 
-    // [DÜZELTME] AI kendi saldırı fazında 5 kez üst üste geçersiz hamle seçerse
-    // oyunun/eğitimin takılı kalmaması için turu pas geçip playerAttack fazına döner.
     private void HandleFailedDefencePhaseAction(int action, string reason)
     {
         failedAttackAttemptsInDefencePhase++;
@@ -214,9 +227,14 @@ public class EnemyController_sc : MonoBehaviour
     public void SetIncomingPlayerAttack(bool incoming)
     {
         isIncomingPlayerAttack = incoming;
+        if (incoming)
+        {
+            // [DÜZELTME] Yeni oyuncu saldırısı geldiğinde 1 savunma kararına izin ver ve gecikmesiz tepki için sayacı doldur.
+            hasDecidedForCurrentPlayerAttack = false;
+            decisionTimer = decisionInterval;
+        }
     }
 
-    // [DÜZELTME] Rakip saldırısı / oyuncu savunma penceresi sürerken AI'ın yeni karar almasını kilitler.
     public void SetEnemyAttackInProgress(bool inProgress)
     {
         isEnemyAttackInProgress = inProgress;
