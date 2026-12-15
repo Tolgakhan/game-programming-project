@@ -233,7 +233,15 @@ public class UIController_sc : MonoBehaviour
 
     public void ProcessAttack(int index)
     {
-        //StartCoroutine(playerAnS.ProcessAnS(index));
+        foreach (Button button in normalButtons)
+        {
+            button.interactable = false;
+        }
+        foreach (Button button in powerButtons)
+        {
+            button.interactable = false;
+        }
+        StartCoroutine(playerAnS.ProcessAttackAnS(index));
         playerController.ProcessAttack(index);
     }
 

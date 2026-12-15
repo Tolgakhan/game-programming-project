@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 
 public class Player_Controller : MonoBehaviour
 {
+    public float powerGainPerNormalAttack = 20f;
     float blockDamageReduction = 0.2f; // Oyunu dengelemek için sonradan değiştirilebilir.
     [SerializeField] private EnemyController_sc enemy;
 
@@ -127,6 +128,7 @@ public class Player_Controller : MonoBehaviour
         {
             yield return new WaitForSeconds(currentAttack.speed);
             // [DÜZELTME] Normal saldırı sonunda rakibe hasar ve AI'a ödül/ceza geri bildirimi eklendi.
+            GameStateController_sc.incrementPlayerPower(powerGainPerNormalAttack);
             ApplyDamageToEnemy(currentAttack);
         }
 
@@ -290,6 +292,7 @@ public class Player_Controller : MonoBehaviour
         {
             uIController.SwitchPhase();
             uIController.UpdateHealthBar();
+            uIController.UpdatePowerBar();
         }
     }
 
@@ -371,6 +374,7 @@ public class Player_Controller : MonoBehaviour
         else
         {
             LogDamage($"OYUNCU PARRY YAPTI | AttackID: {incomingAttack.attackId} | Hasar: 0 | Oyuncu HP: {GameStateController_sc.getPlayerHealth():F1}");
+            
         }
     }
 }
