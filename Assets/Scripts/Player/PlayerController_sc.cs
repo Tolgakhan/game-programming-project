@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XR;
 
 public class Player_Controller : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class Player_Controller : MonoBehaviour
     float elapsed = 0f;
     Vector3 Defence = Vector3.zero;
     AttackInput.attackInput incomingAttack;
+    [SerializeField] UIController_sc uIController;
     private void OnEnable()
     {
         if (enemy != null)
@@ -35,13 +37,16 @@ public class Player_Controller : MonoBehaviour
     }
     public void ProcessAttack(int id)
     {
+
         AttackInput.attackInput currentAttack = GameStateController_sc.Attacks[id];
         GameStateController_sc.nextGamePhase();
+        uIController.SwitchPhase();
         StartCoroutine(ProcessAttackWait(currentAttack));
     }
 
     IEnumerator ProcessAttackWait(AttackInput.attackInput currentAttack)
     {
+        Debug.Log(currentAttack.attackId);
         if (enemy != null)
             enemy.SetIncomingPlayerAttack(true);
 
@@ -68,7 +73,9 @@ public class Player_Controller : MonoBehaviour
         yield return new WaitForSeconds(5f);
         // Oyuncu saldırısı tamamlandı -> Sıra AI saldırısına (playerDefence fazına) geçsin
         GameStateController_sc.nextGamePhase();
-
+        uIController.SwitchPhase();
+        uIController.UpdateHealthBar();
+        Debug.Log(GameStateController_sc.getEnemyHealth());
     }
 
     IEnumerator ProcessCombo()
@@ -81,11 +88,15 @@ public class Player_Controller : MonoBehaviour
             yield return new WaitForSeconds(currentComboAttack.speed);
         }
     }
-
+    bool attackThisTurn = false;
     public void ProcessDefence(int id)
     {
+        if (attackThisTurn) return;
+        attackThisTurn = true;
         incomingAttack = GameStateController_sc.Attacks[id];
+        GameStateController_sc.setGamePhase(GamePhase.gamePhase.playerDefence);
         StartCoroutine(ProcessParry(incomingAttack));
+        uIController.ProcessDefence(incomingAttack);
     }
 
     IEnumerator ProcessParry(AttackInput.attackInput currentAttack)
@@ -96,11 +107,11 @@ public class Player_Controller : MonoBehaviour
 
         while (elapsed < currentAttack.speed)
         {
-            if (defended || failed) break;
+            if (defended || failed){ uIController.ExitParry(); break; }
             elapsed += Time.deltaTime;
             yield return null;
         }
-
+        if(elapsed > currentAttack.speed) failed = true;
         if (!defended || failed)
         {
             GameStateController_sc.decrementPlayerHealth((int)currentAttack.attackDamage);
@@ -112,6 +123,9 @@ public class Player_Controller : MonoBehaviour
             // Oyuncu saldırıyı parry/block ile savuşturdu -> AI'a ceza ver
             if (enemy != null) enemy.GiveExternalReward(-0.5f);
         }
+        GameStateController_sc.setGamePhase(GamePhase.gamePhase.playerAttack);
+        uIController.SwitchPhase();
+        attackThisTurn = false;
     }
 
     public void OnDefence(InputValue value)
@@ -137,7 +151,7 @@ public class Player_Controller : MonoBehaviour
                         }
                         defended = true;
                     }
-                    break;
+                        break;
                 case 1:
                     if (Defence.x == -1)//A
                     {
@@ -193,7 +207,8 @@ public class Player_Controller : MonoBehaviour
                     }
                     break;
             }
-
+            uIController.UpdatePowerBar();
+            uIController.UpdateHealthBar();
             if (!defended)
             {
                 failed = true;

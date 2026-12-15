@@ -46,7 +46,8 @@ public class UIController_sc : MonoBehaviour
     private Vector2 ExitPanelPos = new Vector2(0,0);
     private Vector2 MenuPanelPos = new Vector2(0,0);
     [SerializeField] PlayerAnimator_sc playerAnimator;
-    
+
+    [SerializeField] Player_Controller playerController;
 
     private void Start()
     {
@@ -91,7 +92,7 @@ public class UIController_sc : MonoBehaviour
             {
                 button.interactable = true;
             }
-            if(GameStateController_sc.getPlayerPower() == GameStateController_sc.GetMaxPower())
+            if (GameStateController_sc.getPlayerPower() >= 50)
               foreach(Button button in powerButtons)
               {
                button.interactable = true;
@@ -125,15 +126,12 @@ public class UIController_sc : MonoBehaviour
 
 
     #region health
-    public void UpdatePlayerHealthBar()
+    public void UpdateHealthBar()
     {
-        PlayerHealth.localScale = new Vector3(GameStateController_sc.getPlayerHealth() / GameStateController_sc.GetMaxHealth(), 1, 1); 
+        PlayerHealth.localScale = new Vector3(GameStateController_sc.getPlayerHealth() / GameStateController_sc.GetMaxHealth(), 1, 1);
+        EnemyHealth.localScale = new Vector3(GameStateController_sc.getEnemyHealth() / GameStateController_sc.GetMaxHealth(), 1, 1);
     }
-    public void UpdateEnemyHealthBar() 
-    {
-        EnemyHealth.localScale = new Vector3(GameStateController_sc.getEnemyHealth() / GameStateController_sc.GetMaxHealth() , 1 , 1);  
-
-    }
+ 
     #endregion
 
     #region power
@@ -210,9 +208,8 @@ public class UIController_sc : MonoBehaviour
 
     public void ProcessAttack(int index)
     {
-        StartCoroutine(playerAnimator.AnimationWait(index));
-        
-        //PlayerController.ProcessAttack(index);
+       // StartCoroutine(playerAnimator.AnimationWait(index));
+        playerController.ProcessAttack(index);
 
     }
     
@@ -220,27 +217,51 @@ public class UIController_sc : MonoBehaviour
     public void ProcessDefence(AttackInput.attackInput attack)
     { 
         Parry.localScale = Vector3.one;
+        Debug.Log("attack :" + attack.attackId);
         StartCoroutine(ProcessParry(attack));
+    }
+    bool exitParry = false;
+    public void ExitParry()
+    {
+        exitParry = true;
     }
     IEnumerator ProcessParry(AttackInput.attackInput attack)
     {
         float elapsed = 0;
-        while (elapsed < attack.speed/3)
+        if(attack.attackId == 5)
         {
-            elapsed += Time.deltaTime;
-            float scale = (attack.speed-elapsed) / attack.speed;
-            Parry.localScale =  new Vector3(scale, scale, scale);
-            ParryImage.texture = images[0];
-            yield return null;
+            while (elapsed < attack.speed)
+            {
+                if (exitParry) break;
+                elapsed += Time.deltaTime;
+                float scale = (attack.speed - elapsed) / attack.speed;
+                Parry.localScale = new Vector3(scale, scale, scale);
+                ParryImage.texture = images[2];
+                yield return null;
+            }
         }
-        while(elapsed < attack.speed)
-        {
-            elapsed += Time.deltaTime;
-            float scale = (attack.speed - elapsed) / attack.speed;
-            Parry.localScale = new Vector3(scale, scale, scale);
-            ParryImage.texture = images[1];
-            yield return null;
+        else
+           { 
+            while (elapsed < attack.speed / 3)
+            {
+                if (exitParry) break;
+                elapsed += Time.deltaTime;
+                float scale = (attack.speed - elapsed) / attack.speed;
+                Parry.localScale = new Vector3(scale, scale, scale);
+                ParryImage.texture = images[0];
+                yield return null;
+            }
+            while (elapsed < attack.speed)
+            {
+                if (exitParry) break;
+                elapsed += Time.deltaTime;
+                float scale = (attack.speed - elapsed) / attack.speed;
+                Parry.localScale = new Vector3(scale, scale, scale);
+                ParryImage.texture = images[1];
+                yield return null;
+            }
         }
         Parry.localScale = Vector3.zero;
+        exitParry = false;
     }
 }

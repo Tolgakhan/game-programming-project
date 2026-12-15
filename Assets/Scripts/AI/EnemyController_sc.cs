@@ -113,7 +113,7 @@ public class EnemyController_sc : MonoBehaviour
 
         // KURAL TABANLI KARAR YOK: Aksiyon doğrudan DQN sinir ağından seçilir.
         int action = Agent.SelectAction(currentState);
-
+        Debug.Log(action);
         lastState = currentState;
         lastAction = action;
 
