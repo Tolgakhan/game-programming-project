@@ -45,10 +45,12 @@ public class UIController_sc : MonoBehaviour
     [SerializeField] GameObject MenuPanel;
     private Vector2 ExitPanelPos = new Vector2(0,0);
     private Vector2 MenuPanelPos = new Vector2(0,0);
-
+    [SerializeField] PlayerAnimator_sc playerAnimator;
+    
 
     private void Start()
     {
+        
         foreach (Button button in powerButtons)
         {
             button.interactable = false;
@@ -208,11 +210,12 @@ public class UIController_sc : MonoBehaviour
 
     public void ProcessAttack(int index)
     {
+        StartCoroutine(playerAnimator.AnimationWait(index));
         
-        GameStateController_sc.nextGamePhase();
         //PlayerController.ProcessAttack(index);
-        GameStateController_sc.nextGamePhase();
+
     }
+    
 
     public void ProcessDefence(AttackInput.attackInput attack)
     { 
