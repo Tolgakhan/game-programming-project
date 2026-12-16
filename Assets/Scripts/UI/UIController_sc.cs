@@ -22,6 +22,8 @@ public class UIController_sc : MonoBehaviour
 
     [SerializeField] GameObject gameUIElements;
     [SerializeField] GameObject pauseMenu;
+    [SerializeField] GameObject GameOverMenu;
+    [SerializeField] TextMeshProUGUI winLoseText;
 
     [SerializeField] RectTransform Parry;
     [SerializeField] RawImage ParryImage;
@@ -31,6 +33,7 @@ public class UIController_sc : MonoBehaviour
     [SerializeField] RectTransform PowerBar;
     [SerializeField] Button[] powerButtons;
     [SerializeField] Button[] normalButtons;
+   
 
     [SerializeField] GameObject ExitPanel;
     [SerializeField] GameObject MenuPanel;
@@ -69,7 +72,8 @@ public class UIController_sc : MonoBehaviour
 
         gameUIElements.SetActive(true);
         pauseMenu.SetActive(false);
-
+        GameOverMenu.SetActive(false);
+        MenuPanel.SetActive(false);
         PlayerPanelPos = PlayerPanelAttackPhasePos;
         PlayerPanel.anchoredPosition = PlayerPanelAttackPhasePos;
         PlayerHealth.anchoredPosition = PlayerHealthPos;
@@ -149,6 +153,13 @@ public class UIController_sc : MonoBehaviour
     {
         PlayerHealth.localScale = new Vector3(GameStateController_sc.getPlayerHealth() / GameStateController_sc.GetMaxHealth(), 1, 1);
         EnemyHealth.localScale = new Vector3(GameStateController_sc.getEnemyHealth() / GameStateController_sc.GetMaxHealth(), 1, 1);
+        if(GameStateController_sc.getPlayerHealth() <= 0 || GameStateController_sc.getEnemyHealth() <= 0)
+        {
+            GameStateController_sc.setGamePaused(true);
+            Time.timeScale = 0;
+            GameOverMenu.SetActive(true);
+            winLoseText.text = GameStateController_sc.getPlayerHealth()<=0? "You Lose":"You Win" ;
+        }
     }
     #endregion
 
@@ -158,6 +169,12 @@ public class UIController_sc : MonoBehaviour
         PowerBar.localScale = new Vector3(GameStateController_sc.getPlayerPower() / GameStateController_sc.GetMaxPower(), 1, 1);
     }
     #endregion
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene("Game");
+    }
+
 
     #region pauseMenu
 
