@@ -4,7 +4,7 @@ Oyun sıra tabanlı dövüş oyunudur.
 Enerji gerektiren ve gerektirmeyen saldırılar vardır
 
 ![Placeholder](https://github.com/Tolgakhan/game-programming-project/blob/mainTest/images/powerBar.jpeg)
-^^ buraya powerBar görseli
+
 AttackA-D enerji gerektirmeyen saldırılardır
 Combo ve Heavy enerji gerektiren saldırılardır
 Enerji gerektirmeyen bir saldırı yapıldığında enerji kazanılır
