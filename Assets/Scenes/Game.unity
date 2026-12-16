@@ -7645,6 +7645,7 @@ MonoBehaviour:
   uIController: {fileID: 1726508831}
   enableDamageDebug: 1
   PlayerAnS: {fileID: 2131140340}
+  EnemyAnS: {fileID: 1238642834}
 --- !u!114 &2131140339
 MonoBehaviour:
   m_ObjectHideFlags: 0

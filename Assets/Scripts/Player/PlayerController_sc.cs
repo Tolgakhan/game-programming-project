@@ -33,6 +33,7 @@ public class Player_Controller : MonoBehaviour
     AttackInput.attackInput incomingAttack;
 
     [SerializeField] AnimationAndSound PlayerAnS;
+    [SerializeField] AnimationAndSound EnemyAnS;
 
     private void Start()
     {
@@ -105,6 +106,10 @@ public class Player_Controller : MonoBehaviour
 
             int randAttackId = UnityEngine.Random.Range(0, 4);
             incomingAttack = GameStateController_sc.Attacks[randAttackId];
+            if(EnemyAnS != null)
+            {
+                StartCoroutine(EnemyAnS.ProcessAttackAnS(incomingAttack.attackId));
+            }
             LogDamage($"Rakip COMBO vuruşu ({i + 1}/3) -> AttackID: {incomingAttack.attackId} | Taban Hasar: {incomingAttack.attackDamage}");
 
             if (uIController != null)
@@ -234,7 +239,11 @@ public class Player_Controller : MonoBehaviour
             {
                 finalDamage = 0f;
                 if (enemy != null) enemy.GiveExternalReward(0.5f); // Başarılı dodge ödülü
-
+                if(EnemyAnS != null)
+                {
+                    StartCoroutine(EnemyAnS.ProcessDefenceAnS(attack.attackId));
+                    EnemyAnS.PlayDefenceSFX(2);
+                }
                 float hpAfter = GameStateController_sc.getEnemyHealth();
                 LogDamage($"RAKİP HEAVY SALDIRIYI DODGELADI | AttackID: {attack.attackId} | Hasar: 0.0 | Rakip HP: {hpBefore:F1} -> {hpAfter:F1}");
             }
@@ -243,7 +252,11 @@ public class Player_Controller : MonoBehaviour
                 finalDamage = attack.attackDamage * blockDamageReduction;
                 GameStateController_sc.decrementEnemyHealth(finalDamage);
                 if (enemy != null) enemy.GiveExternalReward(0.5f); // Başarılı savunma ödülü
-
+                if (EnemyAnS != null)
+                {
+                    StartCoroutine(EnemyAnS.ProcessDefenceAnS(attack.attackId));
+                    EnemyAnS.PlayDefenceSFX(0);
+                }
                 float hpAfter = GameStateController_sc.getEnemyHealth();
                 LogDamage($"RAKİP BLOKLADI | AttackID: {attack.attackId} | Hasar: {finalDamage:F1} (Azaltılmış) | Rakip HP: {hpBefore:F1} -> {hpAfter:F1}");
             }
@@ -253,7 +266,10 @@ public class Player_Controller : MonoBehaviour
             finalDamage = attack.attackDamage;
             GameStateController_sc.decrementEnemyHealth(finalDamage);
             if (enemy != null) enemy.GiveExternalReward(-0.5f); // Savunamama cezası
-
+            if (EnemyAnS != null)
+            {
+                StartCoroutine(EnemyAnS.ProcessHurtAnS(UnityEngine.Random.Range(0,3)));
+            }
             float hpAfter = GameStateController_sc.getEnemyHealth();
             LogDamage($"RAKİP HASAR ALDI | AttackID: {attack.attackId} | Hasar: {finalDamage:F1} (Tam) | Rakip HP: {hpBefore:F1} -> {hpAfter:F1}");
         }
