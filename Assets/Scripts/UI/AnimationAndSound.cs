@@ -6,10 +6,23 @@ public class AnimationAndSound : MonoBehaviour
     [SerializeField] Animator animator;
     [SerializeField] AudioClip[] AttackSFX;
     [SerializeField] AudioClip[] DefenceSFX;
+    [SerializeField] AudioClip[] HitSFX;
     [SerializeField] AudioSource audioSource;
     private void Start()
     {
-        
+        animator.ResetTrigger("Punch");
+        animator.ResetTrigger("DropKick");
+        animator.ResetTrigger("MmaKick");
+        animator.ResetTrigger("HeavyPunch");
+        animator.ResetTrigger("Hurricane");
+        animator.ResetTrigger("CenterBlock");
+        animator.ResetTrigger("BodyBlock");
+        animator.ResetTrigger("RightBlock");
+        animator.ResetTrigger("OutwardBlock");
+        animator.ResetTrigger("Dodge");
+        animator.ResetTrigger("TakingHit");
+        animator.SetTrigger("Defeat");
+        animator.SetTrigger("Taunt");
     }
 
     public void TestAttackAns(int index)
@@ -34,18 +47,18 @@ public class AnimationAndSound : MonoBehaviour
                 animator.ResetTrigger("Punch");
                 break;
             case 1:
-                animator.SetTrigger("Punch");
+                animator.SetTrigger("DropKick");
                 audioSource.clip = AttackSFX[index];
                 audioSource.Play();
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Punch");
+                animator.ResetTrigger("DropKick");
                 break;
             case 2:
-                animator.SetTrigger("Punch");
+                animator.SetTrigger("MmaKick");
                 audioSource.clip = AttackSFX[index];
                 audioSource.Play();
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Punch");
+                animator.ResetTrigger("MmaKick");
                 break;
             case 3:
                 animator.SetTrigger("HeavyPunch");
@@ -66,54 +79,79 @@ public class AnimationAndSound : MonoBehaviour
         
         yield return null;
     }
-    
+
     public IEnumerator ProcessDefenceAnS(int index)
     {
 
         switch (index)
         {
             case 0:
-                animator.SetTrigger("Dodge");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
+                animator.SetTrigger("CenterBlock");
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Dodge");
+                animator.ResetTrigger("CenterBlock");
                 break;
             case 1:
-                animator.SetTrigger("Dodge");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
+                animator.SetTrigger("BodyBlock");
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Dodge");
+                animator.ResetTrigger("BodyBlock");
                 break;
             case 2:
-                animator.SetTrigger("Dodge");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
+                animator.SetTrigger("RightBlock");
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Dodge");
+                animator.ResetTrigger("RightBlock");
                 break;
             case 3:
-                animator.SetTrigger("Dodge");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
+                animator.SetTrigger("OutwardBlock");
                 yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Dodge");
-                break;
-            case 4:
-                animator.SetTrigger("Dodge");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
-                yield return new WaitForSeconds(1);
-                animator.ResetTrigger("Dodge");
+                animator.ResetTrigger("OutwardBlock");
                 break;
             case 5:
                 animator.SetTrigger("Dodge");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
                 yield return new WaitForSeconds(1);
                 animator.ResetTrigger("Dodge");
                 break;
+
+        }
+        yield return null;
+    }
+    public IEnumerator ProcessHurtAnS(int index)
+    {
+
+        switch (index)
+        {
+            case 0:
+                animator.SetTrigger("TakingHit");
+                audioSource.clip = HitSFX[index];
+                audioSource.Play();
+                yield return new WaitForSeconds(1);
+                animator.ResetTrigger("TakingHit");
+                break;
+            case 1:
+                animator.SetTrigger("TakingHit");
+                audioSource.clip = HitSFX[index];
+                audioSource.Play();
+                yield return new WaitForSeconds(1);
+                animator.ResetTrigger("TakingHit");
+                break;
+            case 2:
+                animator.SetTrigger("TakingHit");
+                audioSource.clip = HitSFX[index];
+                audioSource.Play();
+                yield return new WaitForSeconds(1);
+                animator.ResetTrigger("TakingHit");
+                break;
+            case 3:
+                animator.SetTrigger("TakingHit");
+                audioSource.clip = HitSFX[index];
+                audioSource.Play();
+                yield return new WaitForSeconds(1);
+                animator.ResetTrigger("TakingHit");
+                break;
+            case 5:
+                animator.SetTrigger("Defeat");
+                break;
+
+
 
         }
         

@@ -160,11 +160,8 @@ public class UIController_sc : MonoBehaviour
     #endregion
 
     #region pauseMenu
-    public void OnPause()
-    {
-        swapGamePaused();
-    }
 
+ 
     public void pauseGame()
     {
         Time.timeScale = 0;
@@ -175,8 +172,7 @@ public class UIController_sc : MonoBehaviour
 
     public void UnPauseGame()
     {
-        // [DÜZELTME] pauseGame() zamanı 0 yaptığı için oyuna dönerken Time.timeScale = 1f geri açıldı.
-        Time.timeScale = 1f;
+        Time.timeScale = 1;
         gameUIElements.SetActive(true);
         pauseMenu.SetActive(false);
         GameStateController_sc.setGamePaused(false);
@@ -220,8 +216,7 @@ public class UIController_sc : MonoBehaviour
     {
         if (confirm)
         {
-            // [DÜZELTME] Pause menüsünden ana menüye dönerken zamanın donuk kalmaması için sıfırlandı.
-            Time.timeScale = 1f;
+            Time.timeScale = 1;
             SceneManager.LoadScene("MainMenu");
         }
         else
