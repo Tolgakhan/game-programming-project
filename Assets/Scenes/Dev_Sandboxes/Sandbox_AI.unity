@@ -193,7 +193,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e075dcb046e8be742905d76cca40ec61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GameAI::Player_Controller
+  powerGainPerNormalAttack: 20
   enemy: {fileID: 682704511}
+  uIController: {fileID: 0}
+  enableDamageDebug: 0
+  PlayerAnS: {fileID: 0}
 --- !u!4 &602788579
 Transform:
   m_ObjectHideFlags: 0
@@ -464,10 +468,6 @@ PrefabInstance:
     - target: {fileID: 7135111397868430548, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
       propertyPath: m_Name
       value: EnemyAI
-      objectReference: {fileID: 0}
-    - target: {fileID: 8067396483523497949, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

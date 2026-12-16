@@ -31,24 +31,32 @@ public class EnemyController_sc : MonoBehaviour
 
     private float decisionTimer;
     private bool isIncomingPlayerAttack = false;
+    private bool isEnemyAttackInProgress = false;
+
+    // [DÜZELTME] Oyuncu saldırı fazında AI'ın her 0.5 sn'de bir üst üste Defence spamlamasını
+    // ve replay belleğini tek taraflı Defence ödülleriyle doldurmasını önleyen tur kilidi.
+    private bool hasDecidedForCurrentPlayerAttack = false;
+
+    private int failedAttackAttemptsInDefencePhase = 0;
+
     private float[] lastState;
     private int lastAction = -1;
 
     private string ModelFilePath => Path.Combine(Application.persistentDataPath, modelFileName);
 
+    [SerializeField] AnimationAndSound EnemyAnS;
+
     private void Awake()
     {
-        // 7 Girdi (State), 24 Gizli Nöron, 7 Çıktı (0-5 Attack, 6 Defence)
+        isTrainedMode = GameStateController_sc.GetIsTrained();
         Agent = new DQNAgent(inputSize: 7, hiddenSize: 24, outputSize: 7);
 
         if (isTrainedMode)
         {
-            // 1. Önce oyuncunun oynadıkça güncellediği lokal kayıt var mı bak
             if (Agent.LoadModel(ModelFilePath))
             {
                 Debug.Log($"[EnemyController] Güncel eğitilmiş model yüklendi: {ModelFilePath} (Epsilon: {Agent.Epsilon:F3})");
             }
-            // 2. Yoksa Assets/Models içinden bağlanan ön eğitimli (pre-trained) modeli yükle
             else if (pretrainedModelFile != null && Agent.LoadModelFromJson(pretrainedModelFile.text))
             {
                 Debug.Log($"[EnemyController] Ön eğitimli başlangıç modeli (Models) yüklendi. (Epsilon: {Agent.Epsilon:F3})");
@@ -60,8 +68,6 @@ public class EnemyController_sc : MonoBehaviour
         }
         else
         {
-            // Eğitilmemiş mod: Sıfır model, tamamen rastgele keşif (Epsilon = 1.0)
-            // SaveModelIfAllowed() çağrılsa bile eğitilmiş dosyanın üzerine YAZMAZ.
             Agent.Epsilon = 1.0f;
             Debug.Log("[EnemyController] Eğitilmemiş YZ modu aktif. Eğitilmiş model korunuyor.");
         }
@@ -69,23 +75,35 @@ public class EnemyController_sc : MonoBehaviour
 
     private void Update()
     {
-        // Oyun duraklatıldıysa veya taraflardan biri öldüyse karar alma
-        if (GameStateController_sc.getGamePaused()) return;
+        if (GameStateController_sc.getGamePaused() || isEnemyAttackInProgress) return;
+
         if (GameStateController_sc.getEnemyHealth() <= GameStateController_sc.GetMinHealth() ||
             GameStateController_sc.getPlayerHealth() <= GameStateController_sc.GetMinHealth())
+            return;
+
+        GamePhase.gamePhase currentPhase = GameStateController_sc.getGamePhase();
+
+        // [DÜZELTME] Geçiş fazında (inBetween) karar alma; belleği gereksiz ceza verisiyle kirletme.
+        if (currentPhase == GamePhase.gamePhase.inBetween) return;
+
+        // [DÜZELTME] Oyuncu saldırı fazında yalnızca oyuncu saldırı başlattığında 1 kez savunma kararı ver.
+        if (currentPhase == GamePhase.gamePhase.playerAttack && (!isIncomingPlayerAttack || hasDecidedForCurrentPlayerAttack))
             return;
 
         decisionTimer += Time.deltaTime;
         if (decisionTimer >= decisionInterval)
         {
             decisionTimer = 0f;
+
+            if (currentPhase == GamePhase.gamePhase.playerAttack)
+            {
+                hasDecidedForCurrentPlayerAttack = true;
+            }
+
             TakeDecisionStep();
         }
     }
 
-    /// <summary>
-    /// Mevcut oyun durumunu 7 elemanlı normalize vektöre çevirir.
-    /// </summary>
     public float[] GetCurrentState()
     {
         float maxHp = Mathf.Max(1f, GameStateController_sc.GetMaxHealth());
@@ -94,24 +112,21 @@ public class EnemyController_sc : MonoBehaviour
 
         return new float[]
         {
-            GameStateController_sc.getEnemyHealth() / maxHp,                 // [0] Rakip Can (0-1)
-            GameStateController_sc.getPlayerHealth() / maxHp,                // [1] Oyuncu Can (0-1)
-            GameStateController_sc.getEnemyPower() / maxPow,                 // [2] Rakip Güç (0-1)
-            isIncomingPlayerAttack ? 1f : 0f,                                // [3] Gelen Saldırı Var mı?
-            phase == GamePhase.gamePhase.playerAttack ? 1f : 0f,             // [4] One-Hot: playerAttack
-            phase == GamePhase.gamePhase.inBetween ? 1f : 0f,                // [5] One-Hot: inBetween
-            phase == GamePhase.gamePhase.playerDefence ? 1f : 0f             // [6] One-Hot: playerDefence
+            GameStateController_sc.getEnemyHealth() / maxHp,
+            GameStateController_sc.getPlayerHealth() / maxHp,
+            GameStateController_sc.getEnemyPower() / maxPow,
+            isIncomingPlayerAttack ? 1f : 0f,
+            phase == GamePhase.gamePhase.playerAttack ? 1f : 0f,
+            phase == GamePhase.gamePhase.inBetween ? 1f : 0f,
+            phase == GamePhase.gamePhase.playerDefence ? 1f : 0f
         };
     }
 
-    /// <summary>
-    /// DQN ajanının karar alıp aksiyonu uyguladığı ve anlık ödül/ceza ile öğrendiği ana adım.
-    /// </summary>
     public void TakeDecisionStep()
     {
         float[] currentState = GetCurrentState();
 
-        // KURAL TABANLI KARAR YOK: Aksiyon doğrudan DQN sinir ağından seçilir.
+        // Aksiyon doğrudan DQN sinir ağından seçilir.
         int action = Agent.SelectAction(currentState);
 
         lastState = currentState;
@@ -126,7 +141,6 @@ public class EnemyController_sc : MonoBehaviour
             reward += GameStateController_sc.getPlayerHealth() <= GameStateController_sc.GetMinHealth() ? 5.0f : -5.0f;
         }
 
-        // Deneyimi belleğe kaydet ve oyun oynandıkça eğitmeye devam et
         Agent.Remember(currentState, action, reward, nextState, isDone);
         Agent.TrainBatch(batchSize: 32);
 
@@ -136,21 +150,21 @@ public class EnemyController_sc : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Seçilen aksiyonu oyun kurallarına göre uygular ve ödül/ceza puanını hesaplar.
-    /// </summary>
     private float ExecuteActionAndEvaluateReward(int action)
     {
         GamePhase.gamePhase currentPhase = GameStateController_sc.getGamePhase();
         bool isDefenceAction = (action == 6);
 
-        // 1. Geçiş fazında (inBetween) hamle yapma cezası
+        if (currentPhase != GamePhase.gamePhase.playerDefence)
+        {
+            failedAttackAttemptsInDefencePhase = 0;
+        }
+
         if (currentPhase == GamePhase.gamePhase.inBetween)
         {
             return -0.5f;
         }
 
-        // 2. Oyuncu saldırı fazındayken (AI'ın savunma yapması gereken faz)
         if (currentPhase == GamePhase.gamePhase.playerAttack)
         {
             if (isDefenceAction)
@@ -160,41 +174,44 @@ public class EnemyController_sc : MonoBehaviour
             }
             else
             {
-                // Savunma fazında saldırı seçti -> Ceza
                 return -1.0f;
             }
         }
 
-        // 3. Oyuncu savunma fazındayken (AI'ın saldırması gereken faz: playerDefence)
         if (currentPhase == GamePhase.gamePhase.playerDefence)
         {
             if (isDefenceAction)
             {
-                // Saldırı sırası kendisindeyken savunma seçti -> Ceza
+                HandleFailedDefencePhaseAction(action, "Savunma seçti");
                 return -0.8f;
             }
 
             AttackInput.attackInput selectedAttack = GameStateController_sc.Attacks[action];
 
-            // Güç harcayan saldırı (attackId 4 veya 5) seçildiyse güç kontrolü
             if (selectedAttack.spendPower)
             {
                 float currentPower = GameStateController_sc.getEnemyPower();
                 if (currentPower < specialAttackPowerCost)
                 {
-                    // Yetersiz güç cezası
+                    HandleFailedDefencePhaseAction(action, $"Yetersiz güç ({currentPower:F0})");
                     return -0.7f;
                 }
 
-                // Güç yeterli: gücü düş ve saldırıyı başlat
+                failedAttackAttemptsInDefencePhase = 0;
                 GameStateController_sc.setEnemyPower(currentPower - specialAttackPowerCost);
+                // [DÜZELTME] Sandbox_AI gibi sahnelerde EnemyAnS atanmamışsa NullReferenceException önlendi.
+                if (EnemyAnS != null)
+                    StartCoroutine(EnemyAnS.ProcessAttackAnS(selectedAttack.attackId));
                 OnEnemyAttackSelected?.Invoke(selectedAttack);
                 return 1.0f;
             }
             else
             {
-                // Normal saldırı: güç kazan ve saldırıyı başlat
+                failedAttackAttemptsInDefencePhase = 0;
                 GameStateController_sc.incrementEnemyPower(powerGainPerNormalAttack);
+                // [DÜZELTME] Sandbox_AI gibi sahnelerde EnemyAnS atanmamışsa NullReferenceException önlendi.
+                if (EnemyAnS != null)
+                    StartCoroutine(EnemyAnS.ProcessAttackAnS(selectedAttack.attackId));
                 OnEnemyAttackSelected?.Invoke(selectedAttack);
                 return 0.6f;
             }
@@ -203,19 +220,39 @@ public class EnemyController_sc : MonoBehaviour
         return 0f;
     }
 
-    #region Dış Sistemler İçin Geri Bildirim (Işık & Kerem Entegrasyon Metodları)
+    private void HandleFailedDefencePhaseAction(int action, string reason)
+    {
+        failedAttackAttemptsInDefencePhase++;
+        if (failedAttackAttemptsInDefencePhase >= 5)
+        {
+            failedAttackAttemptsInDefencePhase = 0;
+            Debug.LogWarning($"[EnemyController] AI 5 kez geçersiz hamle seçti (Action: {action}, Sebep: {reason}). Tur kilitlenmemesi için playerAttack fazına geçiliyor.");
+            GameStateController_sc.setGamePhase(GamePhase.gamePhase.playerAttack);
+        }
+    }
 
-    /// <summary>
-    /// Oyuncu saldırı başlattığında PlayerController_sc tarafından çağrılır.
-    /// </summary>
+    #region Dış Sistemler İçin Geri Bildirim
+
     public void SetIncomingPlayerAttack(bool incoming)
     {
         isIncomingPlayerAttack = incoming;
+        if (incoming)
+        {
+            // [DÜZELTME] Yeni oyuncu saldırısı geldiğinde 1 savunma kararına izin ver ve gecikmesiz tepki için sayacı doldur.
+            hasDecidedForCurrentPlayerAttack = false;
+            decisionTimer = decisionInterval;
+        }
     }
 
-    /// <summary>
-    /// Rakip hasar aldığında veya saldırısı başarılı olduğunda ekstra ödül/ceza verir.
-    /// </summary>
+    public void SetEnemyAttackInProgress(bool inProgress)
+    {
+        isEnemyAttackInProgress = inProgress;
+        if (inProgress)
+        {
+            decisionTimer = 0f;
+        }
+    }
+
     public void GiveExternalReward(float extraReward)
     {
         if (lastState == null || lastAction < 0) return;
@@ -237,7 +274,6 @@ public class EnemyController_sc : MonoBehaviour
 
     public void SaveModelIfAllowed()
     {
-        // isTrainedMode == false ise DQNAgent.SaveModel dosyanın üzerine YAZMAZ.
         Agent.SaveModel(ModelFilePath, isTrainedMode);
     }
 
