@@ -33,6 +33,7 @@ public class Player_Controller : MonoBehaviour
     AttackInput.attackInput incomingAttack;
 
     [SerializeField] AnimationAndSound PlayerAnS;
+
     private void Start()
     {
         // [DÜZELTME] Inspector'da Enemy referansı unutulursa sessizce çalışmaması için uyarı eklendi.
@@ -77,8 +78,54 @@ public class Player_Controller : MonoBehaviour
         if (isDefending || GameStateController_sc.getGamePhase() != GamePhase.gamePhase.playerDefence)
             return;
 
+        // [YENİ] Rakip AI Combo (AttackID 4) seçtiyse 3 vuruşluk ardışık kombo başlat.
+        if (enemyAttack.attackId == 4)
+        {
+            LogDamage("Rakip COMBO saldırısı başlattı -> 3 vuruşluk seri başlıyor!");
+            StartCoroutine(ProcessEnemyCombo());
+            return;
+        }
+
         LogDamage($"Rakip saldırı başlattı -> AttackID: {enemyAttack.attackId} | Taban Hasar: {enemyAttack.attackDamage}");
         ProcessDefence(enemyAttack.attackId);
+    }
+
+    // [YENİ] Rakip AI kombo (AttackID 4) seçtiğinde 0-3 arası rastgele 3 saldırıyı arka arkaya uygular.
+    private IEnumerator ProcessEnemyCombo()
+    {
+        isDefending = true;
+        if (enemy != null)
+            enemy.SetEnemyAttackInProgress(true);
+
+        for (int i = 0; i < 3; i++)
+        {
+            // Oyuncu maç ortasında öldüyse komboyu erken bitir
+            if (GameStateController_sc.getPlayerHealth() <= GameStateController_sc.GetMinHealth())
+                break;
+
+            int randAttackId = UnityEngine.Random.Range(0, 4);
+            incomingAttack = GameStateController_sc.Attacks[randAttackId];
+            LogDamage($"Rakip COMBO vuruşu ({i + 1}/3) -> AttackID: {incomingAttack.attackId} | Taban Hasar: {incomingAttack.attackDamage}");
+
+            if (uIController != null)
+                uIController.ProcessDefence(incomingAttack);
+
+            // Tek vuruşluk savunma penceresini çalıştır (henüz fazı playerAttack'a döndürme)
+            yield return StartCoroutine(ExecuteSingleParryWindow(incomingAttack));
+        }
+
+        // 3 vuruş da tamamlandığında kilitleri aç ve oyuncu saldırı fazına geç
+        isDefending = false;
+        if (enemy != null)
+            enemy.SetEnemyAttackInProgress(false);
+
+        GameStateController_sc.setGamePhase(GamePhase.gamePhase.playerAttack);
+        if (uIController != null)
+        {
+            uIController.SwitchPhase();
+            uIController.UpdateHealthBar();
+            uIController.UpdatePowerBar();
+        }
     }
 
     // [DÜZELTME] Rakip AI savunma seçtiğinde kaydeden callback eklendi.
@@ -91,8 +138,6 @@ public class Player_Controller : MonoBehaviour
     public void ProcessAttack(int id)
     {
         // [DÜZELTME] Zaten saldırı sürüyorsa veya faz playerAttack değilse buton spam'ını reddet.
-        // Ayrıca saldırı başındaki erken nextGamePhase() çağrısı kaldırıldı; çünkü faz saldırı başında
-        // inBetween olursa AI savunma yapamayıp ceza alıyordu.
         if (isAttacking || GameStateController_sc.getGamePhase() != GamePhase.gamePhase.playerAttack)
         {
             LogDamage($"Oyuncu saldırısı reddedildi -> isAttacking: {isAttacking}, Faz: {GameStateController_sc.getGamePhase()}");
@@ -120,18 +165,19 @@ public class Player_Controller : MonoBehaviour
             }
             else if (currentAttack.attackId == 5) // Heavy attack
             {
-                StartCoroutine(PlayerAnS.ProcessAttackAnS(currentAttack.attackId));
+                // [DÜZELTME] Sandbox_AI gibi sahnelerde PlayerAnS atanmamışsa NullReferenceException önlendi.
+                if (PlayerAnS != null)
+                    StartCoroutine(PlayerAnS.ProcessAttackAnS(currentAttack.attackId));
                 yield return new WaitForSeconds(currentAttack.speed);
-                // [DÜZELTME] Heavy saldırı sonunda rakibe hasar ve AI'a ödül/ceza geri bildirimi eklendi.
                 ApplyDamageToEnemy(currentAttack);
             }
             GameStateController_sc.incrementPlayerPower(-50);
         }
         else
         {
-            StartCoroutine(PlayerAnS.ProcessAttackAnS(currentAttack.attackId));
+            if (PlayerAnS != null)
+                StartCoroutine(PlayerAnS.ProcessAttackAnS(currentAttack.attackId));
             yield return new WaitForSeconds(currentAttack.speed);
-            // [DÜZELTME] Normal saldırı sonunda rakibe hasar ve AI'a ödül/ceza geri bildirimi eklendi.
             GameStateController_sc.incrementPlayerPower(powerGainPerNormalAttack);
             ApplyDamageToEnemy(currentAttack);
         }
@@ -169,13 +215,14 @@ public class Player_Controller : MonoBehaviour
             enemyDefended = false;
             int randAttackId = UnityEngine.Random.Range(0, 4);
             currentComboAttack = GameStateController_sc.Attacks[randAttackId];
-            StartCoroutine(PlayerAnS.ProcessAttackAnS(currentComboAttack.attackId));
+            if (PlayerAnS != null)
+                StartCoroutine(PlayerAnS.ProcessAttackAnS(currentComboAttack.attackId));
             yield return new WaitForSeconds(currentComboAttack.speed);
             ApplyDamageToEnemy(currentComboAttack);
         }
     }
 
-    // [DÜZELTME] Rakibe hasar uygulama, blok kontrolü ve AI geri bildirim metodu eklendi.
+    // [DÜZELTME + YENİ] Rakibe hasar uygulama, Heavy saldırıda dodge (0 hasar) ve blok kontrolü.
     private void ApplyDamageToEnemy(AttackInput.attackInput attack)
     {
         float hpBefore = GameStateController_sc.getEnemyHealth();
@@ -183,12 +230,23 @@ public class Player_Controller : MonoBehaviour
 
         if (enemyDefended)
         {
-            finalDamage = attack.attackDamage * blockDamageReduction;
-            GameStateController_sc.decrementEnemyHealth(finalDamage);
-            if (enemy != null) enemy.GiveExternalReward(0.5f); // Başarılı savunma ödülü
+            if (attack.attackId == 5) // Heavy saldırı savunulduğunda AI dodge atar ve 0 hasar alır
+            {
+                finalDamage = 0f;
+                if (enemy != null) enemy.GiveExternalReward(0.5f); // Başarılı dodge ödülü
 
-            float hpAfter = GameStateController_sc.getEnemyHealth();
-            LogDamage($"RAKİP BLOKLADI | AttackID: {attack.attackId} | Hasar: {finalDamage:F1} (Azaltılmış) | Rakip HP: {hpBefore:F1} -> {hpAfter:F1}");
+                float hpAfter = GameStateController_sc.getEnemyHealth();
+                LogDamage($"RAKİP HEAVY SALDIRIYI DODGELADI | AttackID: {attack.attackId} | Hasar: 0.0 | Rakip HP: {hpBefore:F1} -> {hpAfter:F1}");
+            }
+            else
+            {
+                finalDamage = attack.attackDamage * blockDamageReduction;
+                GameStateController_sc.decrementEnemyHealth(finalDamage);
+                if (enemy != null) enemy.GiveExternalReward(0.5f); // Başarılı savunma ödülü
+
+                float hpAfter = GameStateController_sc.getEnemyHealth();
+                LogDamage($"RAKİP BLOKLADI | AttackID: {attack.attackId} | Hasar: {finalDamage:F1} (Azaltılmış) | Rakip HP: {hpBefore:F1} -> {hpAfter:F1}");
+            }
         }
         else
         {
@@ -231,6 +289,25 @@ public class Player_Controller : MonoBehaviour
         if (enemy != null)
             enemy.SetEnemyAttackInProgress(true);
 
+        yield return StartCoroutine(ExecuteSingleParryWindow(currentAttack));
+
+        // [DÜZELTME] Savunma penceresi bittiğinde kilitleri aç ve kesin olarak oyuncu saldırı fazına dön.
+        isDefending = false;
+        if (enemy != null)
+            enemy.SetEnemyAttackInProgress(false);
+
+        GameStateController_sc.setGamePhase(GamePhase.gamePhase.playerAttack);
+        if (uIController != null)
+        {
+            uIController.SwitchPhase();
+            uIController.UpdateHealthBar();
+            uIController.UpdatePowerBar();
+        }
+    }
+
+    // [YENİ] Hem tekil saldırılarda hem de AI kombosunun her bir vuruşunda ortak kullanılan savunma penceresi.
+    private IEnumerator ExecuteSingleParryWindow(AttackInput.attackInput currentAttack)
+    {
         elapsed = 0;
         defended = false;
         failed = false;
@@ -286,19 +363,6 @@ public class Player_Controller : MonoBehaviour
         {
             if (enemy != null) enemy.GiveExternalReward(-0.5f); // Saldırı engellendi cezası
         }
-
-        // [DÜZELTME] Savunma penceresi bittiğinde kilitleri aç ve kesin olarak oyuncu saldırı fazına dön.
-        isDefending = false;
-        if (enemy != null)
-            enemy.SetEnemyAttackInProgress(false);
-
-        GameStateController_sc.setGamePhase(GamePhase.gamePhase.playerAttack);
-        if (uIController != null)
-        {
-            uIController.SwitchPhase();
-            uIController.UpdateHealthBar();
-            uIController.UpdatePowerBar();
-        }
     }
 
     public void OnDefence(InputValue value)
@@ -341,14 +405,16 @@ public class Player_Controller : MonoBehaviour
                         defended = true;
                     }
                     break;
+                case 4:
                 case 5:
                     if (Defence.z == 1) // K
                     {
                         if (elapsed < incomingAttack.speed)
                         {
-                            LogDamage($"OYUNCU PARRY (Heavy) | AttackID: {incomingAttack.attackId} | Hasar: 0 | Oyuncu HP: {GameStateController_sc.getPlayerHealth():F1}");
+                            LogDamage($"OYUNCU PARRY (Özel/Heavy) | AttackID: {incomingAttack.attackId} | Hasar: 0 | Oyuncu HP: {GameStateController_sc.getPlayerHealth():F1}");
                             defended = true;
-                            PlayerAnS.PlayDefenceSFX(2);
+                            if (PlayerAnS != null)
+                                PlayerAnS.PlayDefenceSFX(2);
                         }
                     }
                     break;
@@ -365,7 +431,8 @@ public class Player_Controller : MonoBehaviour
             {
                 failed = true;
                 LogDamage($"OYUNCU YANLIŞ TUŞA BASTI | Beklenen AttackID: {incomingAttack.attackId}");
-                StartCoroutine(PlayerAnS.ProcessHurtAnS(UnityEngine.Random.Range(0,3)));
+                if (PlayerAnS != null)
+                    StartCoroutine(PlayerAnS.ProcessHurtAnS(UnityEngine.Random.Range(0, 3)));
             }
         }
     }
@@ -377,19 +444,24 @@ public class Player_Controller : MonoBehaviour
         {
             int blockDmg = (int)(incomingAttack.attackDamage * blockDamageReduction);
             ApplyDamageToPlayer(blockDmg, "BLOKLADI", incomingAttack.attackId);
-            PlayerAnS.PlayDefenceSFX(0);
+            if (PlayerAnS != null)
+                PlayerAnS.PlayDefenceSFX(0);
         }
         else
         {
             LogDamage($"OYUNCU PARRY YAPTI | AttackID: {incomingAttack.attackId} | Hasar: 0 | Oyuncu HP: {GameStateController_sc.getPlayerHealth():F1}");
-            PlayerAnS.PlayDefenceSFX(1);
+            if (PlayerAnS != null)
+                PlayerAnS.PlayDefenceSFX(1);
         }
-        StartCoroutine(PlayerAnS.ProcessDefenceAnS(incomingAttack.attackId));
+
+        if (PlayerAnS != null)
+            StartCoroutine(PlayerAnS.ProcessDefenceAnS(incomingAttack.attackId));
     }
 
 
     public void OnPause()
     {
-       uIController.swapGamePaused();
+        if (uIController != null)
+            uIController.swapGamePaused();
     }
 }

@@ -49,10 +49,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: GameAI::EnemyController_sc
   isTrainedMode: 1
   modelFileName: enemy_dqn_model.json
-  pretrainedModelFile: {fileID: 4900000, guid: 1780f534e29ac2b4296ae99574666ca3, type: 3}
+  pretrainedModelFile: {fileID: 4900000, guid: 5de6b9b36cb2b504984f8cc8a0a7bed7, type: 3}
   specialAttackPowerCost: 50
   powerGainPerNormalAttack: 20
   decisionInterval: 0.5
+  EnemyAnS: {fileID: 0}
 --- !u!114 &8837879335934001151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84,7 +85,7 @@ MonoBehaviour:
   enemyController: {fileID: 7187186824393040817}
   aiTrainer: {fileID: 0}
   trainingTimeScale: 20
-  targetMatches: 60
+  targetMatches: 30
 --- !u!114 &8067396483523497949
 MonoBehaviour:
   m_ObjectHideFlags: 0

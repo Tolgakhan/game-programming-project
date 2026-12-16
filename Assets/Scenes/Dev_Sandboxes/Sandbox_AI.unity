@@ -196,7 +196,8 @@ MonoBehaviour:
   powerGainPerNormalAttack: 20
   enemy: {fileID: 682704511}
   uIController: {fileID: 0}
-  enableDamageDebug: 1
+  enableDamageDebug: 0
+  PlayerAnS: {fileID: 0}
 --- !u!4 &602788579
 Transform:
   m_ObjectHideFlags: 0

@@ -199,7 +199,9 @@ public class EnemyController_sc : MonoBehaviour
 
                 failedAttackAttemptsInDefencePhase = 0;
                 GameStateController_sc.setEnemyPower(currentPower - specialAttackPowerCost);
-                StartCoroutine(EnemyAnS.ProcessAttackAnS(selectedAttack.attackId)); // enemy animasyon attack çağrısı
+                // [DÜZELTME] Sandbox_AI gibi sahnelerde EnemyAnS atanmamışsa NullReferenceException önlendi.
+                if (EnemyAnS != null)
+                    StartCoroutine(EnemyAnS.ProcessAttackAnS(selectedAttack.attackId));
                 OnEnemyAttackSelected?.Invoke(selectedAttack);
                 return 1.0f;
             }
@@ -207,7 +209,9 @@ public class EnemyController_sc : MonoBehaviour
             {
                 failedAttackAttemptsInDefencePhase = 0;
                 GameStateController_sc.incrementEnemyPower(powerGainPerNormalAttack);
-                StartCoroutine(EnemyAnS.ProcessAttackAnS(selectedAttack.attackId));// enemy animasyon attack çağrısı
+                // [DÜZELTME] Sandbox_AI gibi sahnelerde EnemyAnS atanmamışsa NullReferenceException önlendi.
+                if (EnemyAnS != null)
+                    StartCoroutine(EnemyAnS.ProcessAttackAnS(selectedAttack.attackId));
                 OnEnemyAttackSelected?.Invoke(selectedAttack);
                 return 0.6f;
             }
