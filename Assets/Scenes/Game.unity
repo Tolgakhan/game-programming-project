@@ -542,6 +542,10 @@ PrefabInstance:
       value: EnemyAI
       objectReference: {fileID: 0}
     - target: {fileID: 7187186824393040817, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
+      propertyPath: EnemyAnS
+      value: 
+      objectReference: {fileID: 1238642834}
+    - target: {fileID: 7187186824393040817, guid: ad4a991cb54d35243b747941c7ad6a1c, type: 3}
       propertyPath: isTrainedMode
       value: 1
       objectReference: {fileID: 0}
@@ -6615,6 +6619,7 @@ MonoBehaviour:
   enemy: {fileID: 2021111381}
   uIController: {fileID: 1726508831}
   enableDamageDebug: 1
+  PlayerAnS: {fileID: 2131140340}
 --- !u!114 &2131140339
 MonoBehaviour:
   m_ObjectHideFlags: 0

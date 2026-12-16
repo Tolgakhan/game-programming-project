@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 public class Player_Controller : MonoBehaviour
 {
     public float powerGainPerNormalAttack = 20f;
@@ -31,6 +32,7 @@ public class Player_Controller : MonoBehaviour
     Vector3 Defence = Vector3.zero;
     AttackInput.attackInput incomingAttack;
 
+    [SerializeField] AnimationAndSound PlayerAnS;
     private void Start()
     {
         // [DÜZELTME] Inspector'da Enemy referansı unutulursa sessizce çalışmaması için uyarı eklendi.
@@ -118,6 +120,7 @@ public class Player_Controller : MonoBehaviour
             }
             else if (currentAttack.attackId == 5) // Heavy attack
             {
+                StartCoroutine(PlayerAnS.ProcessAttackAnS(currentAttack.attackId));
                 yield return new WaitForSeconds(currentAttack.speed);
                 // [DÜZELTME] Heavy saldırı sonunda rakibe hasar ve AI'a ödül/ceza geri bildirimi eklendi.
                 ApplyDamageToEnemy(currentAttack);
@@ -126,6 +129,7 @@ public class Player_Controller : MonoBehaviour
         }
         else
         {
+            StartCoroutine(PlayerAnS.ProcessAttackAnS(currentAttack.attackId));
             yield return new WaitForSeconds(currentAttack.speed);
             // [DÜZELTME] Normal saldırı sonunda rakibe hasar ve AI'a ödül/ceza geri bildirimi eklendi.
             GameStateController_sc.incrementPlayerPower(powerGainPerNormalAttack);
@@ -165,6 +169,7 @@ public class Player_Controller : MonoBehaviour
             enemyDefended = false;
             int randAttackId = UnityEngine.Random.Range(0, 4);
             currentComboAttack = GameStateController_sc.Attacks[randAttackId];
+            StartCoroutine(PlayerAnS.ProcessAttackAnS(currentComboAttack.attackId));
             yield return new WaitForSeconds(currentComboAttack.speed);
             ApplyDamageToEnemy(currentComboAttack);
         }
@@ -343,6 +348,7 @@ public class Player_Controller : MonoBehaviour
                         {
                             LogDamage($"OYUNCU PARRY (Heavy) | AttackID: {incomingAttack.attackId} | Hasar: 0 | Oyuncu HP: {GameStateController_sc.getPlayerHealth():F1}");
                             defended = true;
+                            PlayerAnS.PlayDefenceSFX(2);
                         }
                     }
                     break;
@@ -359,6 +365,7 @@ public class Player_Controller : MonoBehaviour
             {
                 failed = true;
                 LogDamage($"OYUNCU YANLIŞ TUŞA BASTI | Beklenen AttackID: {incomingAttack.attackId}");
+                StartCoroutine(PlayerAnS.ProcessHurtAnS(UnityEngine.Random.Range(0,3)));
             }
         }
     }
@@ -370,12 +377,14 @@ public class Player_Controller : MonoBehaviour
         {
             int blockDmg = (int)(incomingAttack.attackDamage * blockDamageReduction);
             ApplyDamageToPlayer(blockDmg, "BLOKLADI", incomingAttack.attackId);
+            PlayerAnS.PlayDefenceSFX(0);
         }
         else
         {
             LogDamage($"OYUNCU PARRY YAPTI | AttackID: {incomingAttack.attackId} | Hasar: 0 | Oyuncu HP: {GameStateController_sc.getPlayerHealth():F1}");
-            
+            PlayerAnS.PlayDefenceSFX(1);
         }
+        StartCoroutine(PlayerAnS.ProcessDefenceAnS(incomingAttack.attackId));
     }
 
 

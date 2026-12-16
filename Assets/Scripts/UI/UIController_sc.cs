@@ -236,7 +236,7 @@ public class UIController_sc : MonoBehaviour
         {
             button.interactable = false;
         }
-        StartCoroutine(playerAnS.ProcessAttackAnS(index));
+        
         playerController.ProcessAttack(index);
     }
 

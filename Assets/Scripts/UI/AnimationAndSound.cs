@@ -21,8 +21,8 @@ public class AnimationAndSound : MonoBehaviour
         animator.ResetTrigger("OutwardBlock");
         animator.ResetTrigger("Dodge");
         animator.ResetTrigger("TakingHit");
-        animator.SetTrigger("Defeat");
-        animator.SetTrigger("Taunt");
+        animator.ResetTrigger("Defeat");
+        animator.ResetTrigger("Taunt");
     }
 
     public void TestAttackAns(int index)
@@ -113,6 +113,25 @@ public class AnimationAndSound : MonoBehaviour
 
         }
         yield return null;
+    }
+    public void PlayDefenceSFX(int index)
+    {
+        switch (index)
+        {
+            case 0://block
+                audioSource.clip = DefenceSFX[index];
+                audioSource.Play();
+                break;
+            case 1://parry
+                audioSource.clip = DefenceSFX[index];
+                audioSource.Play();
+                break;
+            case 2://dodge
+                audioSource.clip = DefenceSFX[index];
+                audioSource.Play();
+                break;
+
+        }
     }
     public IEnumerator ProcessHurtAnS(int index)
     {
