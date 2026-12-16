@@ -5846,8 +5846,8 @@ MonoBehaviour:
   HealthPanel: {fileID: 1846821823}
   gameUIElements: {fileID: 1482094813}
   pauseMenu: {fileID: 1264055408}
-  GameOverMenu: {fileID: 0}
-  winLoseText: {fileID: 0}
+  GameOverMenu: {fileID: 885956991}
+  winLoseText: {fileID: 646315471}
   Parry: {fileID: 1280865526}
   ParryImage: {fileID: 1000879170}
   images:
