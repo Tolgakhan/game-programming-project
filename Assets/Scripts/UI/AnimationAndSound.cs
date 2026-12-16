@@ -6,10 +6,23 @@ public class AnimationAndSound : MonoBehaviour
     [SerializeField] Animator animator;
     [SerializeField] AudioClip[] AttackSFX;
     [SerializeField] AudioClip[] DefenceSFX;
+    [SerializeField] AudioClip[] HitSFX;
     [SerializeField] AudioSource audioSource;
     private void Start()
     {
-        
+        animator.ResetTrigger("Punch");
+        animator.ResetTrigger("DropKick");
+        animator.ResetTrigger("MmaKick");
+        animator.ResetTrigger("HeavyPunch");
+        animator.ResetTrigger("Hurricane");
+        animator.ResetTrigger("CenterBlock");
+        animator.ResetTrigger("BodyBlock");
+        animator.ResetTrigger("RightBlock");
+        animator.ResetTrigger("OutwardBlock");
+        animator.ResetTrigger("Dodge");
+        animator.ResetTrigger("TakingHit");
+        animator.SetTrigger("Defeat");
+        animator.SetTrigger("Taunt");
     }
 
     public void TestAttackAns(int index)
@@ -66,7 +79,7 @@ public class AnimationAndSound : MonoBehaviour
         
         yield return null;
     }
-    
+
     public IEnumerator ProcessDefenceAnS(int index)
     {
 
@@ -74,39 +87,71 @@ public class AnimationAndSound : MonoBehaviour
         {
             case 0:
                 animator.SetTrigger("CenterBlock");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
                 yield return new WaitForSeconds(1);
                 animator.ResetTrigger("CenterBlock");
                 break;
             case 1:
                 animator.SetTrigger("BodyBlock");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
                 yield return new WaitForSeconds(1);
                 animator.ResetTrigger("BodyBlock");
                 break;
             case 2:
                 animator.SetTrigger("RightBlock");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
                 yield return new WaitForSeconds(1);
                 animator.ResetTrigger("RightBlock");
                 break;
             case 3:
                 animator.SetTrigger("OutwardBlock");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
                 yield return new WaitForSeconds(1);
                 animator.ResetTrigger("OutwardBlock");
                 break;
             case 5:
                 animator.SetTrigger("Dodge");
-                audioSource.clip = DefenceSFX[index];
-                audioSource.Play();
                 yield return new WaitForSeconds(1);
                 animator.ResetTrigger("Dodge");
                 break;
+
+        }
+        yield return null;
+    }
+    public IEnumerator ProcessHurtAnS(int index)
+    {
+
+        switch (index)
+        {
+            case 0:
+                animator.SetTrigger("TakingHit");
+                audioSource.clip = HitSFX[index];
+                audioSource.Play();
+                yield return new WaitForSeconds(1);
+                animator.ResetTrigger("TakingHit");
+                break;
+            case 1:
+                animator.SetTrigger("TakingHit");
+                audioSource.clip = HitSFX[index];
+                audioSource.Play();
+                yield return new WaitForSeconds(1);
+                animator.ResetTrigger("TakingHit");
+                break;
+            case 2:
+                animator.SetTrigger("TakingHit");
+                audioSource.clip = HitSFX[index];
+                audioSource.Play();
+                yield return new WaitForSeconds(1);
+                animator.ResetTrigger("TakingHit");
+                break;
+            case 3:
+                animator.SetTrigger("TakingHit");
+                audioSource.clip = HitSFX[index];
+                audioSource.Play();
+                yield return new WaitForSeconds(1);
+                animator.ResetTrigger("TakingHit");
+                break;
+            case 5:
+                animator.SetTrigger("Defeat");
+                break;
+
+
 
         }
         

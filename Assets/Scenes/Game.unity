@@ -3940,18 +3940,20 @@ MonoBehaviour:
   animator: {fileID: 1238642832}
   AttackSFX:
   - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
+  - {fileID: 8300000, guid: f590c236f63288b4cb2382c2e237981b, type: 3}
+  - {fileID: 8300000, guid: c28b453a9b524f047a2bb39c5ddc0b49, type: 3}
   - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
+  - {fileID: 8300000, guid: fdc20b87eb636fc46ba80660103ec5bd, type: 3}
   - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
   DefenceSFX:
   - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
-  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
-  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
-  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
-  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
-  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
+  - {fileID: 8300000, guid: 13c3ee7cefa2b224f9271b5137dcad46, type: 3}
+  - {fileID: 8300000, guid: b958bf228d720c946a082ec80ae2877f, type: 3}
+  HitSFX:
+  - {fileID: 8300000, guid: 95976c4207c7e844cade52f73242ab2a, type: 3}
+  - {fileID: 8300000, guid: f3d10b345c7d4e94fb425a70aab8d20d, type: 3}
+  - {fileID: 8300000, guid: e011d9b8c328606418f915273713804b, type: 3}
+  - {fileID: 8300000, guid: 24ee521e24edb974ba8c3a4511b2d0e8, type: 3}
   audioSource: {fileID: 1238642831}
 --- !u!1 &1247542542
 GameObject:
@@ -6657,18 +6659,20 @@ MonoBehaviour:
   animator: {fileID: 2131140341}
   AttackSFX:
   - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
-  - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
+  - {fileID: 8300000, guid: f590c236f63288b4cb2382c2e237981b, type: 3}
+  - {fileID: 8300000, guid: c28b453a9b524f047a2bb39c5ddc0b49, type: 3}
+  - {fileID: 8300000, guid: fdc20b87eb636fc46ba80660103ec5bd, type: 3}
   - {fileID: 8300000, guid: 23940fc27e9e23f44b22e916162d4c51, type: 3}
   - {fileID: 8300000, guid: f6f6d44d3218f7a48a90dc32b9295400, type: 3}
   DefenceSFX:
-  - {fileID: 8300000, guid: 13c3ee7cefa2b224f9271b5137dcad46, type: 3}
-  - {fileID: 8300000, guid: 13c3ee7cefa2b224f9271b5137dcad46, type: 3}
-  - {fileID: 8300000, guid: 13c3ee7cefa2b224f9271b5137dcad46, type: 3}
   - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
-  - {fileID: 8300000, guid: 724751f531706a14192c6de26ff896b6, type: 3}
+  - {fileID: 8300000, guid: 13c3ee7cefa2b224f9271b5137dcad46, type: 3}
   - {fileID: 8300000, guid: b958bf228d720c946a082ec80ae2877f, type: 3}
+  HitSFX:
+  - {fileID: 8300000, guid: 95976c4207c7e844cade52f73242ab2a, type: 3}
+  - {fileID: 8300000, guid: f3d10b345c7d4e94fb425a70aab8d20d, type: 3}
+  - {fileID: 8300000, guid: e011d9b8c328606418f915273713804b, type: 3}
+  - {fileID: 8300000, guid: 24ee521e24edb974ba8c3a4511b2d0e8, type: 3}
   audioSource: {fileID: 2131140336}
 --- !u!95 &2131140341 stripped
 Animator:
